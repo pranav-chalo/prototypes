@@ -559,7 +559,7 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
       </section>
 
       <section class="screen" id="scr-tt">
-        <div class="abar flat"><button data-act="pop" aria-label="Close" id="ttClose"></button><h1>Arrivals at your stop</h1><button class="hlp" data-act="ttinfo" aria-label="How these times work" id="ttInfo">Help</button></div>
+        <div class="abar flat"><button data-act="pop" aria-label="Close" id="ttClose"></button><h1>Smart schedules</h1><button class="hlp" data-act="ttinfo" aria-label="How these times work" id="ttInfo">Help</button></div>
         <div class="body" id="ttBody"><div id="ttCard"></div><div class="ttl" id="ttList"></div></div>
       </section>
 
@@ -1185,7 +1185,7 @@ function skipTrip(){if(T.mode==='edit'){T.typing=false;hideSheet();return}applyT
 function renderFilters(){$('#filtList').innerHTML=[['all','All'],['ac','AC'],['nonac','Non AC'],['express','Express']].map(([k,l])=>{const on=k==='all'?!S.ft.size:S.ft.has(k);return`<button class="frow ${on?'sel':''}" data-f="${k}" role="checkbox" aria-checked="${on}">${l}<span class="cbx">${ic('check',16)}</span></button>`}).join('')}
 function openFilters(){renderFilters();showSheet('filt')}
 function renderMore(){const bb=cur()==='bus'&&BK[S.busKey],on=bb&&S.boarded===bb.key,can=bb&&!on&&!boardBlock(bb);
-  $('#moreList').innerHTML=`${on?`<button class="morow" data-mo="unboard">${ic('checkc')}I'm not on bus ${bb.no}</button>`:can?`<button class="morow" data-mo="boarded">${ic('bus')}I've boarded bus ${bb.no}</button>`:''}<button class="morow" data-mo="timings">${ic('sched')}Arrivals at your stop</button><button class="morow ${S.fav?'fav':''}" data-mo="fav">${ic(S.fav?'starf':'star')}${S.fav?'Remove route from favourites':'Add route to favourites'}</button><button class="morow" data-mo="stops">${stopIc(24)}Change stops</button><button class="morow" data-mo="report">${ic('report')}Report issue</button><button class="morow" data-mo="help">${ic('help')}Help</button>`}
+  $('#moreList').innerHTML=`${on?`<button class="morow" data-mo="unboard">${ic('checkc')}I'm not on bus ${bb.no}</button>`:can?`<button class="morow" data-mo="boarded">${ic('bus')}I've boarded bus ${bb.no}</button>`:''}<button class="morow" data-mo="timings">${ic('sched')}Smart schedules</button><button class="morow ${S.fav?'fav':''}" data-mo="fav">${ic(S.fav?'starf':'star')}${S.fav?'Remove route from favourites':'Add route to favourites'}</button><button class="morow" data-mo="stops">${stopIc(24)}Change stops</button><button class="morow" data-mo="report">${ic('report')}Report issue</button><button class="morow" data-mo="help">${ic('help')}Help</button>`}
 
 /* ---------- direction swap ---------- */
 function dirChanged(reask){
