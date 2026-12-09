@@ -735,7 +735,8 @@ const ftKey=()=>[...S.ft].sort().join(',');
 const ftLabel=()=>['ac','nonac','express'].filter(k=>S.ft.has(k)).map(k=>FNAME[k]).join(', ');
 function upcoming(dir,stop,{filter=true,sched=true}={}){const s=sd(dir,stop);return BUSES.filter(b=>b.dir===dir&&(!filter||matchF(b))).map(b=>{const m=etaMin(b,stop);if(m===null)return null;const live=busD(b)!==null;if(!live&&!sched)return null;return{b,eta:m,live}}).filter(Boolean).sort((x,y)=>x.eta-y.eta)}
 const justLeft=()=>{const s=sd(S.dir,S.board);return BUSES.filter(b=>b.dir===S.dir&&matchF(b)&&s<=endD(b)+.3).map(b=>{const d=busD(b);if(d===null||etaMin(b,S.board)!==null)return null;const ago=(d-s)/V;return ago<=1?{b,eta:-1,live:true,left:true}:null}).filter(Boolean)};
-const nextList=()=>[...justLeft(),...upcoming(S.dir,S.board).filter(x=>x.eta<=150).slice(0,3)];
+/* live buses only while any are on the way; scheduled times fill in only when none are */
+const nextList=()=>{const up=upcoming(S.dir,S.board).filter(x=>x.eta<=150),lv=up.filter(x=>x.live),jl=justLeft();return[...jl,...((lv.length||jl.length)?lv:up).slice(0,3)]};
 function etaTxt(b,stop){const m=etaMin(b,stop);return m===null?'Left':'In '+fmtEta(m)}
 function clockTxt(b,stop){const m=etaMin(b,stop);return m===null?'':clock(S.t+m)}
 
