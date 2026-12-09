@@ -1068,9 +1068,9 @@ function renderBuses(force){
   if(!force&&sig===sigs.buses)return;sigs.buses=sig;
   let h=`<div class="bcard">${stopIc(24)}<span class="tx"><span class="l">Boarding at</span><b>${esc(STOPS[S.board].name)}</b><span class="l">towards ${esc(toName())}</span></span><button class="lnk" data-act="pick">Change</button></div>`;
   if(S.ft.size)h+=`<div style="margin-top:14px"><button class="fchip" data-act="clearf">${ftLabel()} ${ic('close',14)}</button></div>`;
-  h+=`<div class="h3">On the way</div>`;
-  h+=live.length?`<div class="ecard">${live.map(({b})=>erow(b,true)).join('')}</div>`:`<div class="xempty">No buses on the way right now.</div>`;
-  h+=`<div class="h3">Later today</div>`+sch.map(({b})=>`<div class="lrow"><b>${clock(b.dep+sd(b.dir,S.board)/V)}</b>${REL[(+b.key.slice(2))%5]}</div>`).join('');
+  h+=`<div class="h3">Live buses</div>`;
+  h+=live.length?`<div class="ecard">${live.map(({b})=>erow(b,true)).join('')}</div>`:`<div class="xempty">No live buses right now.</div>`;
+  h+=`<div class="h3">Smart schedules</div>`+sch.map(({b})=>`<div class="lrow"><b>${clock(b.dep+sd(b.dir,S.board)/V)}</b>${REL[(+b.key.slice(2))%5]}</div>`).join('');
   $('#busesBody').innerHTML=h;
 }
 
@@ -1115,7 +1115,7 @@ function setBoard(i){const had=S.dest;S.board=i;if(S.dest!=null&&pos(S.dir,S.des
 function openInfo(live){
   const tiers=[['Usually on time','The bus usually comes within 5 mins of this time.'],['Can be a few mins late','The bus can come up to 10 mins after this time.'],['Can be 10+ mins late','The bus often comes 10 to 20 mins after this time.'],['Can vary by 20+ mins','Timing changes a lot from day to day, early or late. Check again closer to the time.']];
   $('#info').innerHTML=`<div class="ish"><h2>How these times work</h2><p>${live?'Buses on the way are tracked live. Later times come from when buses reached your stop on past weekdays':'Times come from when buses reached your stop on past weekdays'}</p><button class="x" data-close aria-label="Close">${ic('close')}</button></div>
-  <div class="tiers">${live?`<div class="tier"><b>On the way</b><p>This bus is being tracked right now, so its time updates as it moves.</p></div>`:''}${tiers.map(([a,b])=>`<div class="tier"><b>${a}</b><p>${b}</p></div>`).join('')}</div>
+  <div class="tiers">${live?`<div class="tier"><b>Live buses</b><p>This bus is being tracked right now, so its time updates as it moves.</p></div>`:''}${tiers.map(([a,b])=>`<div class="tier"><b>${a}</b><p>${b}</p></div>`).join('')}</div>
   <div class="idock"><button class="btnp" data-close>Got it</button></div>`;
   showSheet('info');
 }
