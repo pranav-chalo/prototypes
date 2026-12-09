@@ -433,7 +433,8 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:none;padding:12px 16px;font-size:16px;line-height:24px;color:var(--t1);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tab.on{color:var(--o);border-bottom-color:var(--o);font-weight:600}
-.ttl{padding:8px 16px 32px}
+.ttl{padding:16px 16px 32px}
+.abar.flat .hlp{width:auto;height:32px;margin:0 12px 0 0;padding:0 12px;border:1px solid #dcdcdc;border-radius:8px;font-size:14px;line-height:20px;color:var(--t1);background:#fff}
 .ttr{display:flex;align-items:baseline;gap:4px;padding:16px 0;border-bottom:1px solid #ebebeb;font-size:12px;line-height:16px;color:var(--t2)}
 .ttr b{font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
 .xrow.tts{display:flex;align-items:baseline;gap:6px;font-size:12px;line-height:16px;color:var(--t2);cursor:default}
@@ -558,8 +559,8 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
       </section>
 
       <section class="screen" id="scr-tt">
-        <div class="abar flat"><button data-act="pop" aria-label="Close" id="ttClose"></button><h1>Bus timings</h1><button data-act="ttinfo" aria-label="How these times work" id="ttInfo"></button></div>
-        <div class="body" id="ttBody"><div id="ttCard"></div><div class="tabs" id="ttTabs" role="tablist"></div><div class="ttl" id="ttList"></div></div>
+        <div class="abar flat"><button data-act="pop" aria-label="Close" id="ttClose"></button><h1>Arrivals at your stop</h1><button class="hlp" data-act="ttinfo" aria-label="How these times work" id="ttInfo">Help</button></div>
+        <div class="body" id="ttBody"><div id="ttCard"></div><div class="ttl" id="ttList"></div></div>
       </section>
 
       <section class="screen" id="scr-pick">
@@ -695,7 +696,7 @@ const toName=(dir=S.dir)=>STOPS[dir==='A'?N-1:0].name;
 const fromName=(dir=S.dir)=>STOPS[dir==='A'?0:N-1].name;
 const V=7.1; // map units per minute (about 80 mins end to end)
 const OCC=['Seats available','Standing only','Crowded'], OCCS=['Available','Standing','Crowded'];
-const REL=['Usually on time','Usually on time','Can be a few mins late','Can be more than 10 mins late'];
+const REL=['Usually on time','Usually on time','Can be a few mins late','Can be 10+ mins late','Can vary by 20+ mins'];
 const TRAFFIC=[[0,.14,'#35ae45'],[.14,.27,'#eb9c00'],[.27,.37,'#c62828'],[.37,.55,'#35ae45'],[.55,.66,'#eb9c00'],[.66,.75,'#c62828'],[.75,1,'#35ae45']];
 const BUSES=[],BK={};
 function addBus(o){const b=Object.assign({occ:0,dep:null,d0:0,ac:false,exp:false,end:null,stale:false},o);b.d00=b.d0;b.dep0=b.dep;BUSES.push(b);BK[b.key]=b}
@@ -950,7 +951,7 @@ function renderOnbus(){
     <div class="obfoot"><button class="lnk" data-act="gotoff">I've got off</button><button class="lnk" data-act="openbus" data-k="${b.key}">Track this bus${ic('chev',16)}</button></div></div>`;
 }
 const canBoard=(b,stop)=>stop===S.board&&!S.boarded&&b.dir===S.dir&&busD(b)!==null&&!done(b)&&boardWin(b)&&!boardBlock(b);
-function erow(b,live,stop=S.board){const er=live&&errsOf(b).length>0;return`${live?`<button class="erow" data-act="openbus" data-k="${b.key}">`:'<div class="erow sch">'}<span class="el1">${etaHTML(b,stop,er&&b.stale)}${live?seats(b.occ):''}${tags(b)}<span class="sp"></span>${ic('chev',16,'chev')}</span>${er?errLines(b):''}${live&&canBoard(b,stop)?`<span class="rbcta" data-act="rboard" data-k="${b.key}">I’ve boarded this bus</span>`:''}${live?'':`<span class="rel">${REL[(+b.key.slice(2))%4]}</span>`}${live?'</button>':'</div>'}`}
+function erow(b,live,stop=S.board){const er=live&&errsOf(b).length>0;return`${live?`<button class="erow" data-act="openbus" data-k="${b.key}">`:'<div class="erow sch">'}<span class="el1">${etaHTML(b,stop,er&&b.stale)}${live?seats(b.occ):''}${tags(b)}<span class="sp"></span>${ic('chev',16,'chev')}</span>${er?errLines(b):''}${live&&canBoard(b,stop)?`<span class="rbcta" data-act="rboard" data-k="${b.key}">I’ve boarded this bus</span>`:''}${live?'':`<span class="rel">${REL[(+b.key.slice(2))%5]}</span>`}${live?'</button>':'</div>'}`}
 function renderNext(force){
   const list=nextList(),sig=list.map(x=>x.b.key+(x.live?1:0)+(x.left?'L':'')+(x.live&&canBoard(x.b,S.board)?'b':'')).join()+ftKey()+S.dest+S.board+S.dir;
   if(!force&&sig===sigs.next)return;sigs.next=sig;
@@ -1053,7 +1054,7 @@ function renderStops(force){
     const rt=isB?'':lastS?`<span class="tm">Last stop</span>`:S.exS.has(i)?`<button class="lnk" data-act="boardhere" data-i="${i}">Board here</button>`:'';
     let below='';
     if(S.exS.has(i)){const exLive=EX[i].live,exSch=EX[i].sch;below=exLive.length?`<div class="ecard" style="margin-top:10px">${exLive.map(({b})=>erow(b,true,i)).join('')}</div>`
-        :`<div class="xcard">${exSch.length?exSch.map(({b})=>`<div class="xrow tts">${ic('sched',16)}<b>${clock(b.dep+sd(b.dir,i)/V)}</b>${REL[(+b.key.slice(2))%4]}</div>`).join(''):`<div class="xempty">No more buses today.</div>`}</div>`;if(isB)below+=`<div class="ad">Ad · 300 × 250</div>`}
+        :`<div class="xcard">${exSch.length?exSch.map(({b})=>`<div class="xrow tts">${ic('sched',16)}<b>${clock(b.dep+sd(b.dir,i)/V)}</b>${REL[(+b.key.slice(2))%5]}</div>`).join(''):`<div class="xempty">No more buses today.</div>`}</div>`;if(isB)below+=`<div class="ad">Ad · 300 × 250</div>`}
     h+=`<div class="tr ${isB?'brd':''} ${isD?'dst':''} ${inj?'inj':''}" data-k="${k}">${top}<div class="tln"><i class="dot"></i><span class="nm tapr" data-act="expand" data-i="${i}" role="button" tabindex="0">${esc(s.name)}</span>${rt}</div>${below}</div>`});
   $('#stopsBody').innerHTML=h+'</div>';
   requestAnimationFrame(()=>layoutRail($('#stopsBody .tl')));
@@ -1068,7 +1069,7 @@ function renderBuses(force){
   if(S.ft.size)h+=`<div style="margin-top:14px"><button class="fchip" data-act="clearf">${ftLabel()} ${ic('close',14)}</button></div>`;
   h+=`<div class="h3">On the way</div>`;
   h+=live.length?`<div class="ecard">${live.map(({b})=>erow(b,true)).join('')}</div>`:`<div class="xempty">No buses on the way right now.</div>`;
-  h+=`<div class="h3">Later today</div>`+sch.map(({b})=>`<div class="lrow"><b>${clock(b.dep+sd(b.dir,S.board)/V)}</b>${REL[(+b.key.slice(2))%4]}</div>`).join('');
+  h+=`<div class="h3">Later today</div>`+sch.map(({b})=>`<div class="lrow"><b>${clock(b.dep+sd(b.dir,S.board)/V)}</b>${REL[(+b.key.slice(2))%5]}</div>`).join('');
   $('#busesBody').innerHTML=h;
 }
 
@@ -1087,19 +1088,18 @@ function renderHomeNear(){
 
 /* ---------- bus timings (full timetable) ---------- */
 const DAYS=(()=>{const o=[],d0=new Date();for(let i=0;i<5;i++){const d=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate()+i);o.push({label:i===0?'Today':i===1?'Tomorrow':`${d.toLocaleDateString('en-GB',{weekday:'short'})}, ${d.getDate()} ${d.toLocaleDateString('en-GB',{month:'short'})}`,we:d.getDay()===0||d.getDay()===6})}return o})();
-const REL_T=['Usually on time','Usually on time','Can be a few mins late','Usually on time','Can be more than 10 mins late','Can be a few mins late'],HW=[13,14,13,12,14,13];
+const REL_T=['Usually on time','Can vary by 20+ mins','Can be a few mins late','Can be a few mins late','Usually on time','Can be 10+ mins late'],HW=[13,14,13,12,14,13];
 function ttList(day){const off=sd(S.dir,S.board)/V,base=9*60+12,o=[];
   if(day===0){let t=5*60+20,k=0;const first=base+(S.dir==='A'?18:11);while(t<first-1){o.push([t+off,REL_T[k%6]]);t+=HW[k%6];k++}
-    for(const b of BUSES)if(b.dir===S.dir&&b.dep0!=null)o.push([base+b.dep0+off,REL[(+b.key.slice(2))%4]])}
+    for(const b of BUSES)if(b.dir===S.dir&&b.dep0!=null)o.push([base+b.dep0+off,REL[(+b.key.slice(2))%5]])}
   else{const we=DAYS[day].we;let t=5*60+(we?40:20),k=day*2;while(t<=23*60){o.push([t+off,REL_T[k%6]]);t+=we?18:HW[k%6];k++}}
   return o.filter(x=>x[0]<24*60).sort((a,b)=>a[0]-b[0])}
 const clockAbs=m=>clock(m-(9*60+12));
 function renderTT(){
   $('#ttCard').innerHTML=`<div class="ttcard">${stopIc(20)}<span class="tx"><span class="l">Boarding at</span><b>${esc(STOPS[S.board].name)}</b><span class="l">towards ${esc(toName())}</span></span><button class="lnk" data-act="pick">Change</button></div>`;
-  $('#ttTabs').innerHTML=DAYS.map((d,i)=>`<button class="tab ${i===S.ttDay?'on':''}" data-act="ttday" data-i="${i}" role="tab" aria-selected="${i===S.ttDay}">${d.label}</button>`).join('');
   renderTTList();
 }
-function renderTTList(){$$('#ttTabs .tab').forEach((t,i)=>{t.classList.toggle('on',i===S.ttDay);t.setAttribute('aria-selected',i===S.ttDay)});$('#ttList').innerHTML=ttList(S.ttDay).map(([m,c])=>`<div class="ttr"><b>${clockAbs(m)}</b>${c}</div>`).join('')}
+function renderTTList(){$('#ttList').innerHTML=ttList(0).map(([m,c])=>`<div class="ttr"><b>${clockAbs(m)}</b>${c}</div>`).join('')}
 
 /* ---------- select boarding stop ---------- */
 function renderPick(){
@@ -1112,7 +1112,7 @@ function setBoard(i){const had=S.dest;S.board=i;if(S.dest!=null&&pos(S.dir,S.des
 
 /* ---------- how these times work ---------- */
 function openInfo(live){
-  const tiers=[['Usually on time','The bus usually comes within 5 min after this time.'],['Can be a few mins late','The bus can come up to 10 min after this time.'],['Often late','Timing changes a lot day to day. Check again closer to the time.']];
+  const tiers=[['Usually on time','The bus usually comes within 5 mins of this time.'],['Can be a few mins late','The bus can come up to 10 mins after this time.'],['Can be 10+ mins late','The bus often comes 10 to 20 mins after this time.'],['Can vary by 20+ mins','Timing changes a lot from day to day, early or late. Check again closer to the time.']];
   $('#info').innerHTML=`<div class="ish"><h2>How these times work</h2><p>${live?'Buses on the way are tracked live. Later times come from when buses reached your stop on past weekdays':'Times come from when buses reached your stop on past weekdays'}</p><button class="x" data-close aria-label="Close">${ic('close')}</button></div>
   <div class="tiers">${live?`<div class="tier"><b>On the way</b><p>This bus is being tracked right now, so its time updates as it moves.</p></div>`:''}${tiers.map(([a,b])=>`<div class="tier"><b>${a}</b><p>${b}</p></div>`).join('')}</div>
   <div class="idock"><button class="btnp" data-close>Got it</button></div>`;
@@ -1191,7 +1191,7 @@ function skipTrip(){if(T.mode==='edit'){T.typing=false;hideSheet();return}applyT
 function renderFilters(){$('#filtList').innerHTML=[['all','All'],['ac','AC'],['nonac','Non AC'],['express','Express']].map(([k,l])=>{const on=k==='all'?!S.ft.size:S.ft.has(k);return`<button class="frow ${on?'sel':''}" data-f="${k}" role="checkbox" aria-checked="${on}">${l}<span class="cbx">${ic('check',16)}</span></button>`}).join('')}
 function openFilters(){renderFilters();showSheet('filt')}
 function renderMore(){const bb=cur()==='bus'&&BK[S.busKey],on=bb&&S.boarded===bb.key,can=bb&&!on&&!boardBlock(bb);
-  $('#moreList').innerHTML=`${on?`<button class="morow" data-mo="unboard">${ic('checkc')}I'm not on bus ${bb.no}</button>`:can?`<button class="morow" data-mo="boarded">${ic('bus')}I've boarded bus ${bb.no}</button>`:''}<button class="morow" data-mo="timings">${ic('sched')}Bus timings</button><button class="morow ${S.fav?'fav':''}" data-mo="fav">${ic(S.fav?'starf':'star')}${S.fav?'Remove route from favourites':'Add route to favourites'}</button><button class="morow" data-mo="stops">${stopIc(24)}Change stops</button><button class="morow" data-mo="report">${ic('report')}Report issue</button><button class="morow" data-mo="help">${ic('help')}Help</button>`}
+  $('#moreList').innerHTML=`${on?`<button class="morow" data-mo="unboard">${ic('checkc')}I'm not on bus ${bb.no}</button>`:can?`<button class="morow" data-mo="boarded">${ic('bus')}I've boarded bus ${bb.no}</button>`:''}<button class="morow" data-mo="timings">${ic('sched')}Arrivals at your stop</button><button class="morow ${S.fav?'fav':''}" data-mo="fav">${ic(S.fav?'starf':'star')}${S.fav?'Remove route from favourites':'Add route to favourites'}</button><button class="morow" data-mo="stops">${stopIc(24)}Change stops</button><button class="morow" data-mo="report">${ic('report')}Report issue</button><button class="morow" data-mo="help">${ic('help')}Help</button>`}
 
 /* ---------- direction swap ---------- */
 function dirChanged(reask){
@@ -1224,7 +1224,7 @@ function notify(title,body,key){const n=$('#notif');n.innerHTML=`<span class="ap
 for(const d of $$('.dock'))d.innerHTML=`<button class="ib" data-act="more" aria-label="More options">${ic('more')}</button><button class="ib" data-act="share" aria-label="Share">${ic('share')}</button><button class="ib" data-act="alert" aria-label="Bus alerts">${ic('bell')}</button><button class="btnp" data-act="pay">Pay for ticket</button>`;
 $('#btnSwap').innerHTML=ic('swap');$('#btnFilter').innerHTML=ic('filter');$('#abk').innerHTML=ic('back');$('#tripX').innerHTML=ic('close');$('[data-close]').innerHTML=ic('close');
 $('#stopsBack').innerHTML=ic('back');$('#busesClose').innerHTML=ic('close');$('#busesInfo').innerHTML=ic('info');$('#hSearchIc').innerHTML=`<svg class="ic" width="20" height="20" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>`;$('#hPayChev').innerHTML=ic('chev',24);$('#hl1').innerHTML=ic('chev',14);$('#hl2').innerHTML=ic('chev',14);$('#hStopIc').innerHTML=stopIc(32);$('#hWalk').insertAdjacentHTML('afterbegin',`<svg class="ic" width="16" height="16" viewBox="0 0 24 24"><path d="M13.5 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3A7.3 7.3 0 0 0 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg>`);
-$('#hNav').innerHTML=[['home','Home'],['reg','Regular Bus',1],['chalo','Chalo Bus'],['tix','My Tickets']].map(([k,l,on])=>`<button class="hnt ${on?'on':''}" data-act="hnot"><svg viewBox="0 0 24 24" aria-hidden="true">${NAV_IC[k]}</svg>${l}</button>`).join('');$('#ttClose').innerHTML=ic('close');$('#ttInfo').innerHTML=ic('info');$('#pkBack').innerHTML=ic('back');$('#pclose').innerHTML=ic('close',20);
+$('#hNav').innerHTML=[['home','Home'],['reg','Regular Bus',1],['chalo','Chalo Bus'],['tix','My Tickets']].map(([k,l,on])=>`<button class="hnt ${on?'on':''}" data-act="hnot"><svg viewBox="0 0 24 24" aria-hidden="true">${NAV_IC[k]}</svg>${l}</button>`).join('');$('#ttClose').innerHTML=ic('close');$('#pkBack').innerHTML=ic('back');$('#pclose').innerHTML=ic('close',20);
 makeMap('route');
 
 /* ---------- events ---------- */
