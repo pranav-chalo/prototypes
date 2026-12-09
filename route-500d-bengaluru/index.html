@@ -713,7 +713,7 @@ const TYP=[{ac:true,exp:true},{ac:false},{ac:true},{ac:false},{ac:false}];
 /* more live buses on the road: towards KR Puram they've already passed your stop; towards Silk Board they're on their way */
 [.12,.25,.38,.5,.62,.75,.88].forEach((f,k)=>{const s0=sd('A',NEAREST);addBus(Object.assign({key:'Al'+k,no:plate(k+50),dir:'A',d0:s0+f*(L-s0),occ:(k+1)%3},TYP[k%5]))});
 [25,37,49,61].forEach((e,k)=>addBus(Object.assign({key:'Bl'+k,no:plate(k+80),dir:'B',d0:at('B',e),occ:k%3},TYP[(k+2)%5])));
-for(const dir of['A','B'])for(let k=0;k<40;k++)addBus(Object.assign({key:dir+'s'+k,no:plate(k+(dir==='B'?200:120)),dir,dep:(dir==='A'?14:9)+15*k,d0:0,occ:k%3},TYP[k%5]));
+for(const dir of['A','B'])for(let k=0;k<40;k++)addBus(Object.assign({key:dir+'s'+k,no:plate(k+(dir==='B'?200:120)),dir,dep:dir==='A'?1+13*k:9+15*k,d0:0,occ:k%3},TYP[k%5]));
 const STALE='Updated 4 mins ago';
 const errsOf=b=>b.end!=null?[['#C62828',`Only goes up to ${STOPS[b.end].name}`],['#808080',STALE]]:b.stale?[['#808080',STALE]]:[];
 
