@@ -51,6 +51,13 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .tip::after{content:'';position:absolute;left:var(--px);bottom:-6px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
 .tip.below{transform:translateY(12px)}.tip.below::after{bottom:auto;top:-6px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}
 .tip b{display:block;font-size:14px;line-height:20px;font-weight:600}
+.tip{min-width:232px;padding:12px 14px 6px}
+.thd{display:flex;align-items:center;gap:12px;justify-content:space-between}.thd b{font-size:16px!important;line-height:24px!important}
+.tnav{width:32px;height:32px;display:grid;place-items:center;margin:-4px -6px -4px 0;color:var(--o)}.tnav .ic{fill:currentColor}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--l1)}.trows .trow:first-child{border-top:0}
+.trow .eta{font-size:16px;line-height:24px}
+.tocc{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;color:var(--t2)}
+.tnone{padding:8px 0 6px;font-size:12px;line-height:16px;color:var(--t2)}
 .tip .lnk{padding:2px 0 0}
 .tip .stag{margin-bottom:6px}
 .bus{cursor:pointer}
@@ -345,6 +352,9 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .frow{position:relative;display:flex;align-items:center;justify-content:space-between;width:100%;height:56px;padding:0 16px;font-size:16px}
 .frow+.frow::before{content:'';position:absolute;left:24px;right:24px;top:0;height:1px;background:var(--l1)}
 .frow.sel{font-weight:600}
+.fsec{padding:16px 16px 4px;font-size:12px;line-height:16px;color:var(--t2)}
+.fsec+.frow::before{display:none}
+.frow.two{height:64px}.frow .fl{display:flex;flex-direction:column;text-align:left}.frow .fl small{font-size:12px;line-height:16px;color:var(--t2);font-weight:400}
 .cbx{width:20px;height:20px;border-radius:4px;border:2px solid #737373;display:grid;place-items:center;color:#fff;transition:.15s}
 .cbx .ic{width:16px;height:16px;opacity:0}
 .frow.sel .cbx{border-color:var(--o);background:var(--o)}.frow.sel .cbx .ic{opacity:1}
@@ -434,6 +444,7 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .tab{flex:none;padding:12px 16px;font-size:16px;line-height:24px;color:var(--t1);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .tab.on{color:var(--o);border-bottom-color:var(--o);font-weight:600}
 .ttl{padding:16px 16px 32px}
+.tthd{padding:16px 16px 8px}.tthd h2{margin:0;font-size:20px;line-height:28px;font-weight:700;color:var(--t1)}.tthd p{margin:4px 0 0;font-size:12px;line-height:16px;color:var(--t2)}
 .abar.flat .hlp{width:auto;height:32px;margin:0 12px 0 0;padding:0 12px;border:1px solid #dcdcdc;border-radius:8px;font-size:14px;line-height:20px;color:var(--t1);background:#fff}
 .ttr{display:flex;align-items:baseline;gap:4px;padding:16px 0;border-bottom:1px solid #ebebeb;font-size:12px;line-height:16px;color:var(--t2)}
 .ttr b{font-size:14px;line-height:20px;font-weight:600;color:var(--t1)}
@@ -559,8 +570,8 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
       </section>
 
       <section class="screen" id="scr-tt">
-        <div class="abar flat"><button data-act="pop" aria-label="Close" id="ttClose"></button><h1>Smart schedules</h1><button class="hlp" data-act="ttinfo" aria-label="How these times work" id="ttInfo">Help</button></div>
-        <div class="body" id="ttBody"><div id="ttCard"></div><div class="ttl" id="ttList"></div></div>
+        <div class="abar flat"><button data-act="pop" aria-label="Close" id="ttClose"></button><h1 aria-hidden="true"></h1><button class="hlp" data-act="ttinfo" aria-label="How these times work" id="ttInfo">Help</button></div>
+        <div class="body" id="ttBody"><div class="tthd"><h2>Smart schedules</h2><p>Based on how buses at this stop ran over the last 4 weeks</p></div><div id="ttCard"></div><div class="ttl" id="ttList"></div></div>
       </section>
 
       <section class="screen" id="scr-pick">
@@ -584,8 +595,8 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
         <i class="sthumb" id="tripThumb"></i>
       </div>
 
-      <div class="ms" id="filt" role="dialog" aria-label="Select service type">
-        <div class="msh" style="padding-bottom:12px"><h2>Select service type</h2><button class="x" data-close aria-label="Close"></button></div>
+      <div class="ms" id="filt" role="dialog" aria-label="Filter buses">
+        <div class="msh" style="padding-bottom:12px"><h2>Filter buses</h2><button class="x" data-close aria-label="Close"></button></div>
                 <div id="filtList" style="padding-bottom:16px"></div>
       </div>
 
@@ -637,6 +648,7 @@ const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelect
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const IC={
+ dirs:'M21.71 11.29l-9-9a.996.996 0 0 0-1.41 0l-9 9a.996.996 0 0 0 0 1.41l9 9c.39.39 1.02.39 1.41 0l9-9a.996.996 0 0 0 0-1.41zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z',
  back:'M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z',
  close:'M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z',
  chev:'M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z',
@@ -725,10 +737,11 @@ const done=b=>{const d=busD(b);return d!==null&&d>endD(b)+.3};
 function etaMin(b,stop,t=S.t){const s=sd(b.dir,stop);if(s>endD(b)+.3)return null;const d=busD(b,t);if(d===null)return(b.dep-t)+s/V;if(d>s+.3)return null;return Math.max(0,(s-d)/V)}
 function fmtEta(m){const n=Math.max(1,Math.round(m));if(n<60)return n+(n===1?' min':' mins');const h=Math.floor(n/60),r=n%60;return h+' hr'+(r?' '+r+(r===1?' min':' mins'):'')}
 function clock(tm,ap=true){const tot=9*60+12+tm;let h=Math.floor(tot/60)%24;const m=Math.floor(tot%60);const a=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+(ap?' '+a:'')}
-const matchF=b=>!S.ft.size||(S.ft.has('ac')&&b.ac)||(S.ft.has('nonac')&&!b.ac)||(S.ft.has('express')&&b.exp);
-const FNAME={ac:'AC',nonac:'Non AC',express:'Express'};
+const ftTypes=()=>['ac','nonac','express'].filter(k=>S.ft.has(k));
+const matchF=b=>(!ftTypes().length||(S.ft.has('ac')&&b.ac)||(S.ft.has('nonac')&&!b.ac)||(S.ft.has('express')&&b.exp))&&(!S.ft.has('full')||b.end==null);
+const FNAME={ac:'AC',nonac:'Non AC',express:'Express',full:'Full route'};
 const ftKey=()=>[...S.ft].sort().join(',');
-const ftLabel=()=>['ac','nonac','express'].filter(k=>S.ft.has(k)).map(k=>FNAME[k]).join(', ');
+const ftLabel=()=>['ac','nonac','express','full'].filter(k=>S.ft.has(k)).map(k=>FNAME[k]).join(', ');
 function upcoming(dir,stop,{filter=true,sched=true}={}){const s=sd(dir,stop);return BUSES.filter(b=>b.dir===dir&&(!filter||matchF(b))).map(b=>{const m=etaMin(b,stop);if(m===null)return null;const live=busD(b)!==null;if(!live&&!sched)return null;return{b,eta:m,live}}).filter(Boolean).sort((x,y)=>x.eta-y.eta)}
 const justLeft=()=>{const s=sd(S.dir,S.board);return BUSES.filter(b=>b.dir===S.dir&&matchF(b)&&s<=endD(b)+.3).map(b=>{const d=busD(b);if(d===null||etaMin(b,S.board)!==null)return null;const ago=(d-s)/V;return ago<=1?{b,eta:-1,live:true,left:true}:null}).filter(Boolean)};
 /* live buses only while any are on the way; scheduled times fill in only when none are */
@@ -842,9 +855,15 @@ function updBuses(mv){
   for(const node of g.children){const b=BK[node.dataset.k],d=busD(b);if(d===null)continue;const p=b.dir==='A'?pointAt(d):pointAt(L-d),a=(p.ang+(b.dir==='B'?Math.PI:0))*180/Math.PI;node.setAttribute('transform',`translate(${p.x.toFixed(2)},${p.y.toFixed(2)}) scale(${ik})`);const pt=$('.ptr',node);if(pt)pt.setAttribute('transform',`rotate(${a.toFixed(1)})`)}
 }
 const startFlow=mv=>growRoute(mv);
-function openTip(mv,i){const tip=$('.tip',mv.el),tag=i===S.board?'<span class="stag ok">Boarding stop</span>':i===S.dest?'<span class="stag pri">Getting off</span>':'';tip.innerHTML=`${tag}<b>${esc(STOPS[i].name)}</b><button class="lnk" data-act="nav" data-i="${i}">Navigate to stop</button>`;mv.tip=i;placeTip(mv)}
+function tipRows(i){const up=upcoming(S.dir,i).filter(x=>x.eta<=150),lv=up.filter(x=>x.live),list=(lv.length?lv:up).slice(0,2);
+  if(!list.length)return`<div class="tnone">No buses in the next 2 hours</div>`;
+  return list.map(x=>`<div class="trow">${etaHTML(x.b,i,x.live&&x.b.stale)}${x.live?`<span class="tocc">${seats(x.b.occ,18)}${OCCS[x.b.occ]}</span>`:`<span class="tocc">${REL[(+x.b.key.slice(2))%5]}</span>`}</div>`).join('')}
+function openTip(mv,i){const tip=$('.tip',mv.el),tag=i===S.board?'<span class="stag ok">Boarding stop</span>':i===S.dest?'<span class="stag pri">Getting off</span>':'';tip.innerHTML=`${tag}<div class="thd"><b>${esc(STOPS[i].name)}</b><button class="tnav" data-act="nav" data-i="${i}" aria-label="Directions to ${esc(STOPS[i].name)}">${ic('dirs',24)}</button></div><div class="trows" data-tip="${i}">${tipRows(i)}</div>`;mv.tip=i;placeTip(mv);fitTip(mv,i)}
+/* the popup is taller now: nudge the map so it opens above the stop, clear of the sheet */
+function fitTip(mv,i){const tip=$('.tip',mv.el),h=tip.offsetHeight,s=STOPS[i],z=sc*mv.k,sy=s.y*z+mv.ty,off=(i===S.board||i===S.dest)?36*sc:(i===0||i===N-1)?30*sc:9*sc,vh=visH(mv),need=64+off+4+h;if(sy>=need||need>vh-16)return;const t=clampVals(mv,mv.k,mv.tx,mv.ty+(need-sy));animV(mv,t.k,t.tx,t.ty,360)}
 function placeTip(mv){
   const tip=$('.tip',mv.el);if(mv.tip==null){tip.hidden=true;return}
+  const tr=$('.trows',tip);if(tr){const h=tipRows(mv.tip);if(h!==tr._h){tr._h=h;tr.innerHTML=h}}
   const i=mv.tip,s=STOPS[i],z=sc*mv.k,sx=s.x*z+mv.tx,sy=s.y*z+mv.ty;
   const off=(i===S.board||i===S.dest)?36*sc:(i===0||i===N-1)?30*sc:9*sc;
   if(sx<0||sx>W||sy<0||sy>visH(mv)){tip.hidden=true;return}
@@ -1064,7 +1083,7 @@ function renderBuses(force){
   if(S.ft.size)h+=`<div style="margin-top:14px"><button class="fchip" data-act="clearf">${ftLabel()} ${ic('close',14)}</button></div>`;
   h+=`<div class="h3">Live buses</div>`;
   h+=live.length?`<div class="ecard">${live.map(({b})=>erow(b,true)).join('')}</div>`:`<div class="xempty">No live buses right now.</div>`;
-  h+=`<div class="h3">Smart schedules</div>`+sch.map(({b})=>`<div class="lrow"><b>${clock(b.dep+sd(b.dir,S.board)/V)}</b>${REL[(+b.key.slice(2))%5]}</div>`).join('');
+  h+=`<div class="h3">Scheduled later today</div>`+sch.map(({b})=>`<div class="lrow"><b>${clock(b.dep+sd(b.dir,S.board)/V)}</b>${REL[(+b.key.slice(2))%5]}</div>`).join('');
   $('#busesBody').innerHTML=h;
 }
 
@@ -1183,7 +1202,8 @@ function applyTrip(){
 }
 function skipTrip(){if(T.mode==='edit'){T.typing=false;hideSheet();return}applyTrip()}
 
-function renderFilters(){$('#filtList').innerHTML=[['all','All'],['ac','AC'],['nonac','Non AC'],['express','Express']].map(([k,l])=>{const on=k==='all'?!S.ft.size:S.ft.has(k);return`<button class="frow ${on?'sel':''}" data-f="${k}" role="checkbox" aria-checked="${on}">${l}<span class="cbx">${ic('check',16)}</span></button>`}).join('')}
+function renderFilters(){const row=([k,l,sub])=>{const on=k==='all'?!ftTypes().length:S.ft.has(k);return`<button class="frow ${on?'sel':''} ${sub?'two':''}" data-f="${k}" role="checkbox" aria-checked="${on}"><span class="fl">${l}${sub?`<small>${sub}</small>`:''}</span><span class="cbx">${ic('check',16)}</span></button>`};
+  $('#filtList').innerHTML=`<div class="fsec">Service type</div>`+[['all','All'],['ac','AC'],['nonac','Non AC'],['express','Express']].map(row).join('')+`<div class="fsec">Route</div>`+row(['full','Full route only',`Hide buses that end before ${esc(STOPS[order(S.dir).at(-1)].name)}`])}
 function openFilters(){renderFilters();showSheet('filt')}
 function renderMore(){const bb=cur()==='bus'&&BK[S.busKey],on=bb&&S.boarded===bb.key,can=bb&&!on&&!boardBlock(bb);
   $('#moreList').innerHTML=`${on?`<button class="morow" data-mo="unboard">${ic('checkc')}I'm not on bus ${bb.no}</button>`:can?`<button class="morow" data-mo="boarded">${ic('bus')}I've boarded bus ${bb.no}</button>`:''}<button class="morow" data-mo="timings">${ic('sched')}Smart schedules</button><button class="morow ${S.fav?'fav':''}" data-mo="fav">${ic(S.fav?'starf':'star')}${S.fav?'Remove route from favourites':'Add route to favourites'}</button><button class="morow" data-mo="stops">${stopIc(24)}Change stops</button><button class="morow" data-mo="report">${ic('report')}Report issue</button><button class="morow" data-mo="help">${ic('help')}Help</button>`}
@@ -1277,7 +1297,7 @@ $('#btnFilter').addEventListener('click',openFilters);
 $('#scrim').addEventListener('click',()=>{if(openSheet==='trip')skipTrip();else if(openSheet!=='arrived')hideSheet()});
 $('#tripX').addEventListener('click',skipTrip);
 $('[data-close]').addEventListener('click',hideSheet);
-$('#filtList').addEventListener('click',e=>{const r=e.target.closest('.frow');if(!r)return;const k=r.dataset.f;if(k==='all')S.ft.clear();else{S.ft.has(k)?S.ft.delete(k):S.ft.add(k);if(S.ft.size===3)S.ft.clear()}renderFilters();render()});
+$('#filtList').addEventListener('click',e=>{const r=e.target.closest('.frow');if(!r)return;const k=r.dataset.f;if(k==='all')ftTypes().forEach(t=>S.ft.delete(t));else{S.ft.has(k)?S.ft.delete(k):S.ft.add(k);if(ftTypes().length===3)ftTypes().forEach(t=>S.ft.delete(t))}renderFilters();render()});
 $('#moreList').addEventListener('click',e=>{const r=e.target.closest('.morow');if(!r)return;const k=r.dataset.mo;
   if(k==='boarded'){hideSheet();boardBus(S.busKey);S.busExS=new Set();S.busScroll=S.dest!=null?'dest':'board';S.busSmooth=true;render();toast(`Marked as on bus ${BK[S.busKey].no}`)}
   else if(k==='unboard'){hideSheet();S.boarded=null;S.busExS=new Set();S.busScroll='board';S.busSmooth=true;render();toast('Okay, you’re not on this bus')}
