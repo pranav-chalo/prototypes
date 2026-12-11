@@ -367,9 +367,15 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .morow .ic{width:24px;height:24px}
 .morow.fav .ic{color:var(--o)}
 .arr{align-items:center;text-align:center;padding:28px 24px 24px}
-.cfm{padding:24px 16px 16px}.cfm h2{margin:12px 0 4px;font-size:18px;line-height:28px;font-weight:700}.cfm p{margin:0;font-size:14px;line-height:20px;color:var(--t2)}.cfm p b{color:var(--t1);font-weight:600}
-.cfx{width:44px;height:44px;border-radius:22px;background:#FFF3E0;display:grid;place-items:center;color:var(--o)}.cfx .ic{fill:currentColor}
-.cfb{display:flex;gap:12px;margin-top:24px}.cfb .btns{flex:1;height:48px;margin:0;font-size:16px}
+/* Voyage dialog */
+.dlg{position:absolute;left:50%;top:50%;z-index:22;width:calc(100% - 48px);max-width:320px;background:#fff;border-radius:8px;box-shadow:0 8px 32px rgba(0,0,0,.16);padding:16px;transform:translate(-50%,-46%) scale(.96);opacity:0;visibility:hidden;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .18s,visibility 0s .22s}
+.dlg.on{transform:translate(-50%,-50%);opacity:1;visibility:visible;transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .18s}
+.dlg .dx{position:absolute;right:12px;top:12px;width:32px;height:32px;display:grid;place-items:center;color:#808080}.dlg .dx .ic{fill:currentColor}
+.dlg .dic{margin-top:40px;color:var(--t1);height:32px}.dlg .dic .ic{fill:currentColor;width:32px;height:32px}
+.dlg h2{margin:16px 0 0;font-size:20px;line-height:28px;font-weight:700;color:var(--t1)}
+.dlg p{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--t2)}
+.dbt{display:flex;flex-direction:column;gap:12px;margin-top:32px}.dbt .btnp{flex:none;width:100%}
+.btng{width:100%;height:48px;border-radius:8px;background:#EBEBEB;color:var(--t1);font-weight:600;font-size:16px;text-align:center}
 .arr .big{width:56px;height:56px;color:var(--g)}
 .arr h2{margin:12px 0 4px;font-size:18px;line-height:26px}
 .arr p{margin:0;color:var(--t2);font-size:13px}
@@ -609,7 +615,7 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
       <div class="ms inf" id="info" role="dialog" aria-label="How these times work"></div>
 
       <div class="ms arr" id="arrived" role="dialog" aria-label="Trip complete"></div>
-      <div class="ms cfm" id="swapCfm" role="dialog" aria-label="Swap route direction"></div>
+      <div class="dlg" id="swapCfm" role="dialog" aria-modal="true" aria-label="Swap route direction"></div>
 
       <div class="toast" id="toast" role="status"></div>
       <button class="notif" id="notif"></button>
@@ -1230,8 +1236,8 @@ const endOf=d=>STOPS[order(d).at(-1)].name;
 function swapDir(){
   if(S.boarded){toast('You’re on a bus. End that trip to switch direction.');return}
   const od=S.dir==='A'?'B':'A';
-  $('#swapCfm').innerHTML=`<div class="cfx">${ic('swap',24)}</div><h2>Swap route direction?</h2><p>You’ll see buses going towards <b>${esc(endOf(od))}</b> instead of ${esc(endOf(S.dir))}.${S.dest!=null?` Your trip to ${esc(STOPS[S.dest].name)} will be cleared.`:''}</p><div class="cfb"><button class="btns" data-close>Cancel</button><button class="btnp" id="swapGo">Swap direction</button></div>`;
-  $('#swapCfm [data-close]').onclick=hideSheet;$('#swapGo').onclick=()=>{hideSheet();doSwap()};showSheet('swapCfm');
+  $('#swapCfm').innerHTML=`<button class="dx" aria-label="Close">${ic('close',24)}</button><div class="dic">${ic('swap',32)}</div><h2>Swap route direction?</h2><p>You’ll see buses going towards ${esc(endOf(od))} instead of ${esc(endOf(S.dir))}.${S.dest!=null?` Your trip to ${esc(STOPS[S.dest].name)} will be cleared.`:''}</p><div class="dbt"><button class="btnp" id="swapGo">Swap direction</button><button class="btng" id="swapNo">Cancel</button></div>`;
+  $('#swapCfm .dx').onclick=$('#swapNo').onclick=hideSheet;$('#swapGo').onclick=()=>{hideSheet();doSwap()};showSheet('swapCfm');
 }
 function doSwap(){
   S.dir=S.dir==='A'?'B':'A';S.board=NEAREST;S.dest=null;S.alertFired=false;
