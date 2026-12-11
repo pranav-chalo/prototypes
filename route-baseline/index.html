@@ -51,10 +51,12 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .tip::after{content:'';position:absolute;left:var(--px);bottom:-6px;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:#fff}
 .tip.below{transform:translateY(12px)}.tip.below::after{bottom:auto;top:-6px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}
 .tip b{display:block;font-size:14px;line-height:20px;font-weight:600}
-.tip{min-width:232px;padding:12px 14px 6px}
-.thd{display:flex;align-items:center;gap:12px;justify-content:space-between}.thd b{font-size:16px!important;line-height:24px!important}
-.tnav{width:32px;height:32px;display:grid;place-items:center;margin:-4px -6px -4px 0;color:var(--o)}.tnav .ic{fill:currentColor}
-.tip .erow.trow{padding:10px 0;white-space:normal}.tip .erow.trow::before{left:0;right:0}
+.tip{min-width:200px;padding:10px 12px 4px}
+.thd{display:flex;align-items:center;gap:12px;justify-content:space-between}.thd b{font-size:14px!important;line-height:20px!important}
+.tnav{width:28px;height:28px;display:grid;place-items:center;margin:-4px -6px -4px 0;color:var(--o)}.tnav .ic{fill:currentColor}
+.tip .erow.trow{padding:8px 0;white-space:normal}
+.tip .erow.trow .eta{font-size:14px;line-height:20px}.tip .erow.trow .eta .ic{width:12px;height:12px}.tip .erow.trow .el1{min-height:20px;gap:6px}
+.tip .el2{font-size:11px;line-height:14px}.tip .el2:first-of-type{margin-top:4px}.tip .el2 .ic{width:14px;height:14px}.tip .erow.trow .rel{font-size:11px;line-height:14px;margin-left:16px}.tip .erow.trow::before{left:0;right:0}
 .tip .erow.trow .rel{margin-left:18px}
 .tnone{padding:8px 0 6px;font-size:12px;line-height:16px;color:var(--t2)}
 .tip .lnk{padding:2px 0 0}
@@ -365,6 +367,9 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .morow .ic{width:24px;height:24px}
 .morow.fav .ic{color:var(--o)}
 .arr{align-items:center;text-align:center;padding:28px 24px 24px}
+.cfm{padding:24px 16px 16px}.cfm h2{margin:12px 0 4px;font-size:18px;line-height:28px;font-weight:700}.cfm p{margin:0;font-size:14px;line-height:20px;color:var(--t2)}.cfm p b{color:var(--t1);font-weight:600}
+.cfx{width:44px;height:44px;border-radius:22px;background:#FFF3E0;display:grid;place-items:center;color:var(--o)}.cfx .ic{fill:currentColor}
+.cfb{display:flex;gap:12px;margin-top:24px}.cfb .btns{flex:1;height:48px;margin:0;font-size:16px}
 .arr .big{width:56px;height:56px;color:var(--g)}
 .arr h2{margin:12px 0 4px;font-size:18px;line-height:26px}
 .arr p{margin:0;color:var(--t2);font-size:13px}
@@ -604,6 +609,7 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
       <div class="ms inf" id="info" role="dialog" aria-label="How these times work"></div>
 
       <div class="ms arr" id="arrived" role="dialog" aria-label="Trip complete"></div>
+      <div class="ms cfm" id="swapCfm" role="dialog" aria-label="Swap route direction"></div>
 
       <div class="toast" id="toast" role="status"></div>
       <button class="notif" id="notif"></button>
@@ -823,9 +829,9 @@ function renderMap(mode){
   const pl=(a,b,cls,attr)=>`<polyline points="${subPts(a,b)}" class="ln ${cls}" data-a="${a}" data-b="${b}" ${NS} ${attr}/>`;
   if(S.traffic)for(const[a,b,c]of TRAFFIC)ln.push(pl(a*L,b*L,'gb',`stroke="${c}" stroke-width="4"`));
   else ln.push(pl(0,L,'gb',`stroke="#323232" stroke-width="4"`));
-  if(hasJ){ln.push(pl(ja,jb,'gj',`stroke="#fff" stroke-width="14"`));
-    if(S.traffic){ln.push(pl(ja,jb,'gj',`stroke="#323232" stroke-width="8"`));for(const[a,b,c]of TRAFFIC){const x=Math.max(a*L,ja),y=Math.min(b*L,jb);if(y>x)ln.push(pl(x,y,'gj',`stroke="${c}" stroke-width="4.5"`))}}
-    else ln.push(pl(ja,jb,'gj',`stroke="#323232" stroke-width="8"`))}
+  if(hasJ){ln.push(pl(ja,jb,'gj',`stroke="#fff" stroke-width="10"`));
+    if(S.traffic){ln.push(pl(ja,jb,'gj',`stroke="#323232" stroke-width="6"`));for(const[a,b,c]of TRAFFIC){const x=Math.max(a*L,ja),y=Math.min(b*L,jb);if(y>x)ln.push(pl(x,y,'gj',`stroke="${c}" stroke-width="3.5"`))}}
+    else ln.push(pl(ja,jb,'gj',`stroke="#323232" stroke-width="6"`))}
   for(const s of STOPS){if(s.i===0||s.i===N-1)continue;const inj=!hasJ||(s.dA>=ja-.5&&s.dA<=jb+.5),pinned=s.i===S.board||s.i===S.dest;mkr.push(mk(s.x,s.y,`${pinned?'':`<circle r="5" fill="#fff" stroke="#323232" stroke-width="2" />`}<circle r="12" fill="transparent"/>`,`data-stop="${s.i}" data-d="${s.dA}" style="cursor:pointer"`))}
   mkr.push(labelSVG(S.dir==='A'?'Start':'End',0,S.labelsPop),labelSVG(S.dir==='A'?'End':'Start',N-1,S.labelsPop));
   if(!S.boarded)walkLine(ln,mkr);if(!S.boarded)mkr.push(mk(USER.x,USER.y,`<circle r="14" fill="#1e90ff" opacity=".16"/><circle class="ping" r="6" fill="#1e90ff"/><circle r="6" fill="#1e90ff" stroke="#fff" stroke-width="2.5"/>`,'style="pointer-events:none"'));
@@ -856,8 +862,8 @@ function updBuses(mv){
 const startFlow=mv=>growRoute(mv);
 function tipRows(i){const up=upcoming(S.dir,i).filter(x=>x.eta<=150),lv=up.filter(x=>x.live),list=(lv.length?lv:up).slice(0,2);
   if(!list.length)return`<div class="tnone">No buses in the next 2 hours</div>`;
-  return list.map(x=>`<div class="erow trow ${x.live?'':'sch'}"><span class="el1">${etaHTML(x.b,i,x.live&&x.b.stale)}${x.live?seats(x.b.occ):''}</span>${x.live&&x.b.stale?errLines(x.b,([c,t])=>t===STALE):''}${x.live?'':`<span class="rel">${REL[(+x.b.key.slice(2))%5]}</span>`}</div>`).join('')}
-function openTip(mv,i){const tip=$('.tip',mv.el),tag=i===S.board?'<span class="stag ok">Boarding stop</span>':i===S.dest?'<span class="stag pri">Getting off</span>':'';tip.innerHTML=`${tag}<div class="thd"><b>${esc(STOPS[i].name)}</b><button class="tnav" data-act="nav" data-i="${i}" aria-label="Directions to ${esc(STOPS[i].name)}">${ic('dirs',24)}</button></div><div class="trows" data-tip="${i}">${tipRows(i)}</div>`;mv.tip=i;placeTip(mv);fitTip(mv,i)}
+  return list.map(x=>`<div class="erow trow ${x.live?'':'sch'}"><span class="el1">${etaHTML(x.b,i,x.live&&x.b.stale)}${x.live?seats(x.b.occ,16):''}</span>${x.live&&x.b.stale?errLines(x.b,([c,t])=>t===STALE):''}${x.live?'':`<span class="rel">${REL[(+x.b.key.slice(2))%5]}</span>`}</div>`).join('')}
+function openTip(mv,i){const tip=$('.tip',mv.el),tag=i===S.board?'<span class="stag ok">Boarding stop</span>':i===S.dest?'<span class="stag pri">Getting off</span>':'';tip.innerHTML=`${tag}<div class="thd"><b>${esc(STOPS[i].name)}</b><button class="tnav" data-act="nav" data-i="${i}" aria-label="Directions to ${esc(STOPS[i].name)}">${ic('dirs',20)}</button></div><div class="trows" data-tip="${i}">${tipRows(i)}</div>`;mv.tip=i;placeTip(mv);fitTip(mv,i)}
 /* the popup is taller now: nudge the map so it opens above the stop, clear of the sheet */
 function fitTip(mv,i){const tip=$('.tip',mv.el),h=tip.offsetHeight,s=STOPS[i],z=sc*mv.k,sy=s.y*z+mv.ty,off=(i===S.board||i===S.dest)?36*sc:(i===0||i===N-1)?30*sc:9*sc,vh=visH(mv),need=64+off+4+h;if(sy>=need||need>vh-16)return;const t=clampVals(mv,mv.k,mv.tx,mv.ty+(need-sy));animV(mv,t.k,t.tx,t.ty,360)}
 function placeTip(mv){
@@ -1219,8 +1225,15 @@ function dirChanged(reask){
   {const mv=MV.route,c=clampVals(mv,1,0,0);animV(mv,c.k,c.tx,c.ty,500)}
   if(reask)setTimeout(()=>openTrip('reask','dest'),1300);
 }
+/* ask first: testers didn't realise what the swap button did */
+const endOf=d=>STOPS[order(d).at(-1)].name;
 function swapDir(){
   if(S.boarded){toast('You’re on a bus. End that trip to switch direction.');return}
+  const od=S.dir==='A'?'B':'A';
+  $('#swapCfm').innerHTML=`<div class="cfx">${ic('swap',24)}</div><h2>Swap route direction?</h2><p>You’ll see buses going towards <b>${esc(endOf(od))}</b> instead of ${esc(endOf(S.dir))}.${S.dest!=null?` Your trip to ${esc(STOPS[S.dest].name)} will be cleared.`:''}</p><div class="cfb"><button class="btns" data-close>Cancel</button><button class="btnp" id="swapGo">Swap direction</button></div>`;
+  $('#swapCfm [data-close]').onclick=hideSheet;$('#swapGo').onclick=()=>{hideSheet();doSwap()};showSheet('swapCfm');
+}
+function doSwap(){
   S.dir=S.dir==='A'?'B':'A';S.board=NEAREST;S.dest=null;S.alertFired=false;
   toast(`Now showing buses towards ${toName()}`);dirChanged(true);
 }
