@@ -63,7 +63,8 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .tip .stag{margin-bottom:6px}
 .bus{cursor:pointer}
 .bus.dim{opacity:.28}
-.ybus text{font-family:'Noto Sans',sans-serif}
+.bhalo{transform-box:fill-box;transform-origin:center;animation:bhalo 2.2s ease-out infinite;pointer-events:none}
+@keyframes bhalo{0%{transform:scale(1);opacity:.4}100%{transform:scale(2.6);opacity:0}}
 .bus.enter{animation:fade .5s ease}
 .pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
 .drop{animation:drop .45s cubic-bezier(.3,1.5,.5,1) both}
@@ -861,7 +862,7 @@ function applyGrow(mv,now){const g=mv.grow;if(!g)return;const p=Math.min(1,Math.
   for(const x of $$(g.sel,mv.el)){const a=+x.dataset.a,b=+x.dataset.b;if(p>=1){x.setAttribute('points',subPts(a,b));continue}const u=Math.max(a,vlo),v=Math.min(b,vhi);x.setAttribute('points',v>u+.01?subPts(u,v):'')}
   if(g.sel==='.gb')for(const m of $$('.mk[data-d]',mv.el)){const d=+m.dataset.d,on=p>=1||(g.up?d<=head+.5:d>=head-.5);m.style.opacity=on?'':'0'}
   if(p>=1)mv.grow=null}
-function busSVG(b,mode){const me=S.view==='route'&&S.boarded===b.key,sel=S.view==='bus'||S.boarded===b.key,st=errsOf(b).some(e=>e[1]===STALE),c=st?'#A5D3FF':'#2196F3';return`<g class="bus enter ${st?'stale':''} ${me?'mine':''} ${S.view==='route'&&(!matchF(b)||(S.boarded&&!me))?'dim':''}" data-k="${b.key}">${me?`<g class="ybus" transform="translate(0,-33)"><rect x="-33" y="-11" width="66" height="22" rx="11" fill="#ee7c22"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="11" font-weight="700">Your bus</text></g>`:''}<g filter="url(#sh-${mode})">${me?`<circle r="17" fill="#fff"/><circle r="17" fill="none" stroke="#ee7c22" stroke-width="3"/>`:sel?`<circle r="19" fill="${c}" opacity=".2"/>`:''}<g class="ptr"><path d="M24.5 0 L16 -5.6 L16 5.6Z" fill="${c}" stroke="${c}" stroke-width="1" stroke-linejoin="round"/></g><circle r="12.7" fill="${c}"/><path d="${BUS_G}" fill="#fff" transform="translate(-19.06,-19.06)"/></g><circle r="16" fill="transparent"/></g>`}
+function busSVG(b,mode){const me=S.view==='route'&&S.boarded===b.key,sel=S.view==='bus'||S.boarded===b.key,st=errsOf(b).some(e=>e[1]===STALE),c=st?'#A5D3FF':'#2196F3';return`<g class="bus enter ${st?'stale':''} ${me?'mine':''} ${S.view==='route'&&!matchF(b)?'dim':''}" data-k="${b.key}">${me||sel?`<circle class="bhalo" r="14" fill="${c}"/>`:''}<g filter="url(#sh-${mode})">${me||sel?`<circle r="20" fill="${c}" opacity=".28"/>`:''}<g class="ptr"><path d="M24.5 0 L16 -5.6 L16 5.6Z" fill="${c}" stroke="${c}" stroke-width="1" stroke-linejoin="round"/></g><circle r="12.7" fill="${c}"/><path d="${BUS_G}" fill="#fff" transform="translate(-19.06,-19.06)"/></g><circle r="16" fill="transparent"/></g>`}
 function visBuses(mode){if(S.view==='bus'){const b=BK[S.busKey];if(!b)return[];const d=busD(b);return d!==null&&!done(b)?[b]:[]}return BUSES.filter(b=>b.dir===S.dir&&busD(b)!==null&&!done(b))}
 function updBuses(mv){
   const g=$('.bz',mv.el),list=visBuses(mv.mode);
