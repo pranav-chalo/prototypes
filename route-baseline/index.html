@@ -709,7 +709,7 @@ addBus({key:'3150',no:'3150',dir:'B',ac:true,occ:0,d0:at('B',5)});
 addBus({key:'0876',no:'0876',dir:'B',ac:false,occ:1,d0:at('B',16),end:1,stale:true});
 addBus({key:'5521',no:'5521',dir:'B',ac:true,exp:true,occ:2,d0:sd('B',NEAREST)+80});
 const TYP=[{ac:true,exp:true},{ac:false},{ac:true},{ac:false}];
-for(const dir of['A','B'])for(let k=0;k<44;k++){const no=String(1100+((k*379+(dir==='B'?517:0)+211)%3800));addBus(Object.assign({key:dir+'s'+k,no,dir,dep:(dir==='A'?18:11)+20*k,d0:0,occ:k%3},TYP[k%4]))}
+for(const dir of['A','B'])for(let k=0;k<44;k++){const no=String(1100+((k*379+(dir==='B'?517:0)+211)%3800));addBus(Object.assign({key:dir+'s'+k,no,dir,dep:dir==='A'?1+10*k:11+20*k,d0:0,occ:k%3},TYP[k%4]))}
 const STALE='Updated 4 mins ago';
 const errsOf=b=>b.end!=null?[['#C62828',`Only goes up to ${STOPS[b.end].name}`],['#808080',STALE]]:b.stale?[['#808080',STALE]]:[];
 
@@ -731,7 +731,8 @@ const ftKey=()=>[...S.ft].sort().join(',');
 const ftLabel=()=>['ac','nonac','express'].filter(k=>S.ft.has(k)).map(k=>FNAME[k]).join(', ');
 function upcoming(dir,stop,{filter=true,sched=true}={}){const s=sd(dir,stop);return BUSES.filter(b=>b.dir===dir&&(!filter||matchF(b))).map(b=>{const m=etaMin(b,stop);if(m===null)return null;const live=busD(b)!==null;if(!live&&!sched)return null;return{b,eta:m,live}}).filter(Boolean).sort((x,y)=>x.eta-y.eta)}
 const justLeft=()=>{const s=sd(S.dir,S.board);return BUSES.filter(b=>b.dir===S.dir&&matchF(b)&&s<=endD(b)+.3).map(b=>{const d=busD(b);if(d===null||etaMin(b,S.board)!==null)return null;const ago=(d-s)/V;return ago<=1?{b,eta:-1,live:true,left:true}:null}).filter(Boolean)};
-const nextList=()=>[...justLeft(),...upcoming(S.dir,S.board).filter(x=>x.eta<=150).slice(0,3)];
+/* live buses only while any are on the way; scheduled times fill in only when none are */
+const nextList=()=>{const up=upcoming(S.dir,S.board).filter(x=>x.eta<=150),lv=up.filter(x=>x.live),jl=justLeft();return[...jl,...((lv.length||jl.length)?lv:up).slice(0,3)]};
 function etaTxt(b,stop){const m=etaMin(b,stop);return m===null?'Left':'In '+fmtEta(m)}
 function clockTxt(b,stop){const m=etaMin(b,stop);return m===null?'':clock(S.t+m)}
 
@@ -1061,9 +1062,9 @@ function renderBuses(force){
   if(!force&&sig===sigs.buses)return;sigs.buses=sig;
   let h=`<div class="bcard">${stopIc(24)}<span class="tx"><span class="l">Boarding at</span><b>${esc(STOPS[S.board].name)}</b><span class="l">towards ${esc(toName())}</span></span><button class="lnk" data-act="pick">Change</button></div>`;
   if(S.ft.size)h+=`<div style="margin-top:14px"><button class="fchip" data-act="clearf">${ftLabel()} ${ic('close',14)}</button></div>`;
-  h+=`<div class="h3">On the way</div>`;
-  h+=live.length?`<div class="ecard">${live.map(({b})=>erow(b,true)).join('')}</div>`:`<div class="xempty">No buses on the way right now.</div>`;
-  h+=`<div class="h3">Later today</div>`+sch.map(({b})=>`<div class="lrow"><b>${clock(b.dep+sd(b.dir,S.board)/V)}</b>${REL[(+b.key.slice(2))%5]}</div>`).join('');
+  h+=`<div class="h3">Live buses</div>`;
+  h+=live.length?`<div class="ecard">${live.map(({b})=>erow(b,true)).join('')}</div>`:`<div class="xempty">No live buses right now.</div>`;
+  h+=`<div class="h3">Smart schedules</div>`+sch.map(({b})=>`<div class="lrow"><b>${clock(b.dep+sd(b.dir,S.board)/V)}</b>${REL[(+b.key.slice(2))%5]}</div>`).join('');
   $('#busesBody').innerHTML=h;
 }
 
@@ -1108,7 +1109,7 @@ function setBoard(i){const had=S.dest;S.board=i;if(S.dest!=null&&pos(S.dir,S.des
 function openInfo(live){
   const tiers=[['Usually on time','The bus usually comes within 5 mins of this time.'],['Can be a few mins late','The bus can come up to 10 mins after this time.'],['Can be 10+ mins late','The bus often comes 10 to 20 mins after this time.'],['Can vary by 20+ mins','Timing changes a lot from day to day, early or late. Check again closer to the time.']];
   $('#info').innerHTML=`<div class="ish"><h2>How these times work</h2><p>${live?'Buses on the way are tracked live. Later times come from when buses reached your stop on past weekdays':'Times come from when buses reached your stop on past weekdays'}</p><button class="x" data-close aria-label="Close">${ic('close')}</button></div>
-  <div class="tiers">${live?`<div class="tier"><b>On the way</b><p>This bus is being tracked right now, so its time updates as it moves.</p></div>`:''}${tiers.map(([a,b])=>`<div class="tier"><b>${a}</b><p>${b}</p></div>`).join('')}</div>
+  <div class="tiers">${live?`<div class="tier"><b>Live buses</b><p>This bus is being tracked right now, so its time updates as it moves.</p></div>`:''}${tiers.map(([a,b])=>`<div class="tier"><b>${a}</b><p>${b}</p></div>`).join('')}</div>
   <div class="idock"><button class="btnp" data-close>Got it</button></div>`;
   showSheet('info');
 }
