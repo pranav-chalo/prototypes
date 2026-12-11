@@ -63,6 +63,7 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .tip .stag{margin-bottom:6px}
 .bus{cursor:pointer}
 .bus.dim{opacity:.28}
+.ybus text{font-family:'Noto Sans',sans-serif}
 .bus.enter{animation:fade .5s ease}
 .pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
 .drop{animation:drop .45s cubic-bezier(.3,1.5,.5,1) both}
@@ -128,7 +129,7 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 #boardSlot:not(.on){display:none}
 .wchip{font:600 11px/1 'Noto Sans',sans-serif}
 .eta.left,.eta.left .ic{color:#808080!important;fill:#808080!important}
-.rbcta{display:inline-flex;align-items:center;margin-top:6px;padding:0;color:#ee7c22;font-size:14px;line-height:20px;font-weight:600;align-self:flex-start}
+.rbcta{display:inline-flex;align-items:center;margin-top:8px;padding:0;color:#ee7c22;font-size:12px;line-height:16px;font-weight:600;align-self:flex-start}
 .ibn{display:flex;align-items:center;gap:8px;width:100%;padding:12px 16px 12px 8px;border-radius:8px;background:#FFF3E0;text-align:left;color:var(--t1)}
 .ibn .ibi{flex:none;width:20px;height:20px;display:grid;place-items:center}
 .ibn .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
@@ -139,6 +140,8 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .ibn.hero .ibi{width:48px;height:48px}
 .ibn.on .tx b{color:#24752f}
 #busHead .ibn{margin:12px 0 8px}
+.ibn.bq{align-items:flex-start}.ibn.bq .ibi{margin-top:0}
+.bqcta{align-self:flex-start;padding:0;color:var(--o);font-size:14px;line-height:20px;font-weight:600}
 .dbanr{display:flex;align-items:center;gap:12px;width:100%;margin-top:24px;padding:16px 12px;border-radius:8px;background:linear-gradient(110deg,#FFF3E0 0%,#FFF8EF 55%,#fff 100%);box-shadow:var(--sh1);text-align:left}
 .dbanr>.ic{flex:none;width:40px;height:40px}
 .dbanr .tx{flex:1;min-width:0}
@@ -227,6 +230,8 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 #busHead .abk{height:0;transition:width .2s,opacity .2s,height .2s}
 .bs.exp #busHead .abk{height:40px}
 #busHead .brow0{min-height:0}
+.beb{margin-top:4px;font-size:12px;line-height:16px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.beb+.bhero{margin-top:2px}
 #busHead .bsub{padding-top:0}
 .bs.exp #bhw{border-bottom-color:transparent}
 #busList{padding:4px 16px 96px;scrollbar-width:none}
@@ -856,12 +861,12 @@ function applyGrow(mv,now){const g=mv.grow;if(!g)return;const p=Math.min(1,Math.
   for(const x of $$(g.sel,mv.el)){const a=+x.dataset.a,b=+x.dataset.b;if(p>=1){x.setAttribute('points',subPts(a,b));continue}const u=Math.max(a,vlo),v=Math.min(b,vhi);x.setAttribute('points',v>u+.01?subPts(u,v):'')}
   if(g.sel==='.gb')for(const m of $$('.mk[data-d]',mv.el)){const d=+m.dataset.d,on=p>=1||(g.up?d<=head+.5:d>=head-.5);m.style.opacity=on?'':'0'}
   if(p>=1)mv.grow=null}
-function busSVG(b,mode){const sel=S.view==='bus'||S.boarded===b.key,st=errsOf(b).some(e=>e[1]===STALE),c=st?'#A5D3FF':'#2196F3';return`<g class="bus enter ${st?'stale':''} ${S.view==='route'&&!matchF(b)?'dim':''}" data-k="${b.key}"><g filter="url(#sh-${mode})">${sel?`<circle r="19" fill="${c}" opacity=".2"/>`:''}<g class="ptr"><path d="M24.5 0 L16 -5.6 L16 5.6Z" fill="${c}" stroke="${c}" stroke-width="1" stroke-linejoin="round"/></g><circle r="12.7" fill="${c}"/><path d="${BUS_G}" fill="#fff" transform="translate(-19.06,-19.06)"/></g><circle r="16" fill="transparent"/></g>`}
+function busSVG(b,mode){const me=S.view==='route'&&S.boarded===b.key,sel=S.view==='bus'||S.boarded===b.key,st=errsOf(b).some(e=>e[1]===STALE),c=st?'#A5D3FF':'#2196F3';return`<g class="bus enter ${st?'stale':''} ${me?'mine':''} ${S.view==='route'&&(!matchF(b)||(S.boarded&&!me))?'dim':''}" data-k="${b.key}">${me?`<g class="ybus" transform="translate(0,-33)"><rect x="-33" y="-11" width="66" height="22" rx="11" fill="#ee7c22"/><text text-anchor="middle" dominant-baseline="central" fill="#fff" font-size="11" font-weight="700">Your bus</text></g>`:''}<g filter="url(#sh-${mode})">${me?`<circle r="17" fill="#fff"/><circle r="17" fill="none" stroke="#ee7c22" stroke-width="3"/>`:sel?`<circle r="19" fill="${c}" opacity=".2"/>`:''}<g class="ptr"><path d="M24.5 0 L16 -5.6 L16 5.6Z" fill="${c}" stroke="${c}" stroke-width="1" stroke-linejoin="round"/></g><circle r="12.7" fill="${c}"/><path d="${BUS_G}" fill="#fff" transform="translate(-19.06,-19.06)"/></g><circle r="16" fill="transparent"/></g>`}
 function visBuses(mode){if(S.view==='bus'){const b=BK[S.busKey];if(!b)return[];const d=busD(b);return d!==null&&!done(b)?[b]:[]}return BUSES.filter(b=>b.dir===S.dir&&busD(b)!==null&&!done(b))}
 function updBuses(mv){
   const g=$('.bz',mv.el),list=visBuses(mv.mode);
   const sig=list.map(b=>b.key).join()+'|'+ftKey()+'|'+S.boarded+'|'+S.busKey+'|'+S.view;
-  if(sig!==sigs['bz'+mv.mode]){sigs['bz'+mv.mode]=sig;g.innerHTML=list.map(b=>busSVG(b,mv.mode)).join('')}
+  if(sig!==sigs['bz'+mv.mode]){sigs['bz'+mv.mode]=sig;g.innerHTML=[...list].sort((x,y)=>(x.key===S.boarded)-(y.key===S.boarded)).map(b=>busSVG(b,mv.mode)).join('')}
   const ik=(1/mv.k).toFixed(4);
   for(const node of g.children){const b=BK[node.dataset.k],d=busD(b);if(d===null)continue;const p=b.dir==='A'?pointAt(d):pointAt(L-d),a=(p.ang+(b.dir==='B'?Math.PI:0))*180/Math.PI;node.setAttribute('transform',`translate(${p.x.toFixed(2)},${p.y.toFixed(2)}) scale(${ik})`);const pt=$('.ptr',node);if(pt)pt.setAttribute('transform',`rotate(${a.toFixed(1)})`)}
 }
@@ -1016,13 +1021,14 @@ function renderBus(force){
   const notes=fin?'':[short&&['#C62828',`Ends at ${STOPS[b.end].name}`,IC.err],stale&&['#808080',STALE,IC.err]].filter(Boolean).map(([c,t,d,k])=>`<span class="el2 ${k||''}"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" style="fill:${c}"><path d="${d}"/></svg><span class="elt">${esc(t)}</span></span>`).join('');
   /* fixed block: route line · bus | ETA · first alert | stop the ETA is for */
   let h=`<div class="brow0"><button class="abk" data-act="back" aria-label="Back">${ic('back')}</button></div>
+    <div class="beb">${ROUTE} · Towards ${esc(STOPS[order(b.dir).at(-1)].name)}</div>
     <div class="bhero"><div class="bno">${ic('bus',22)}<span>${b.no}</span>${boarded&&!fin?'<span class="stag ok">Onboard</span>':''}</div><div class="bher">${right}</div>
     <div class="bmeta">${tags(b)}${started&&!fin?seats(b.occ,20):''}</div><div class="bat">${tgt==null?'':(boarded&&!fin?'to ':'at ')+esc(STOPS[tgt].name)}</div>
     ${notes?`<div class="bnotes">${notes}</div>`:''}</div>`;
   if(!started)h+=`<div class="info">${ic('info',16)}<span>The bus hasn't started yet</span></div>`;
   /* one card at the bottom: the boarding question (only while the bus is at your stop), which becomes "On board" until you add a destination */
   const card=(t,sub,act,k='')=>`<button class="ibn ${k}" data-act="${act}"><span class="ibi">${liveBus(20)}</span><span class="tx"><b>${t}</b><small>${sub}</small></span>${ic('chev',16)}</button>`;
-  if(win)h+=card(`Have you boarded bus ${b.no}?`,`Yes, I've boarded`,'boarded');
+  if(win)h+=`<div class="ibn bq"><span class="ibi">${liveBus(20)}</span><span class="tx"><b>Have you boarded bus ${b.no}?</b><button class="bqcta" data-act="boarded">Yes, I’ve boarded</button></span></div>`;
   else if(boarded&&S.dest==null&&!fin)h+=`<button class="ibn hero" data-act="addstop"><span class="ibi">${HEADED}</span><span class="tx"><b>Where are you headed?</b><small>Get ETA updates, and we’ll nudge you before your stop.</small></span>${ic('chev',16)}</button>`;
   if(!fin)h+=`<button class="ballx" data-act="busall" aria-expanded="${!!S.busAll}">${S.busAll?'Hide stops':'View all stops'}${ic('chev',16)}</button>`;
   $('#busList').classList.toggle('hid',!S.busAll||fin);
