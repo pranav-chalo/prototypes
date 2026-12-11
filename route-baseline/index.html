@@ -1022,7 +1022,7 @@ function renderBus(force){
   const notes=fin?'':[short&&['#C62828',`Ends at ${STOPS[b.end].name}`,IC.err],stale&&['#808080',STALE,IC.err]].filter(Boolean).map(([c,t,d,k])=>`<span class="el2 ${k||''}"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" style="fill:${c}"><path d="${d}"/></svg><span class="elt">${esc(t)}</span></span>`).join('');
   /* fixed block: route line · bus | ETA · first alert | stop the ETA is for */
   let h=`<div class="brow0"><button class="abk" data-act="back" aria-label="Back">${ic('back')}</button></div>
-    <div class="beb">${ROUTE} · Towards ${esc(STOPS[order(b.dir).at(-1)].name)}</div>
+    <div class="beb">Route ${ROUTE} · Towards ${esc(STOPS[order(b.dir).at(-1)].name)}</div>
     <div class="bhero"><div class="bno">${ic('bus',22)}<span>${b.no}</span>${boarded&&!fin?'<span class="stag ok">Onboard</span>':''}</div><div class="bher">${right}</div>
     <div class="bmeta">${tags(b)}${started&&!fin?seats(b.occ,20):''}</div><div class="bat">${tgt==null?'':(boarded&&!fin?'to ':'at ')+esc(STOPS[tgt].name)}</div>
     ${notes?`<div class="bnotes">${notes}</div>`:''}</div>`;
