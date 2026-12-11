@@ -54,9 +54,8 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .tip{min-width:232px;padding:12px 14px 6px}
 .thd{display:flex;align-items:center;gap:12px;justify-content:space-between}.thd b{font-size:16px!important;line-height:24px!important}
 .tnav{width:32px;height:32px;display:grid;place-items:center;margin:-4px -6px -4px 0;color:var(--o)}.tnav .ic{fill:currentColor}
-.trow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--l1)}.trows .trow:first-child{border-top:0}
-.trow .eta{font-size:16px;line-height:24px}
-.tocc{display:flex;align-items:center;gap:4px;font-size:12px;line-height:16px;color:var(--t2)}
+.tip .erow.trow{padding:10px 0;white-space:normal}.tip .erow.trow::before{left:0;right:0}
+.tip .erow.trow .rel{margin-left:18px}
 .tnone{padding:8px 0 6px;font-size:12px;line-height:16px;color:var(--t2)}
 .tip .lnk{padding:2px 0 0}
 .tip .stag{margin-bottom:6px}
@@ -822,12 +821,12 @@ function renderMap(mode){
   const ja=hasJ?Math.min(STOPS[S.board].dA,STOPS[S.dest].dA):0,jb=hasJ?Math.max(STOPS[S.board].dA,STOPS[S.dest].dA):0;
   const NS='vector-effect="non-scaling-stroke"';
   const pl=(a,b,cls,attr)=>`<polyline points="${subPts(a,b)}" class="ln ${cls}" data-a="${a}" data-b="${b}" ${NS} ${attr}/>`;
-  if(S.traffic)for(const[a,b,c]of TRAFFIC)ln.push(pl(a*L,b*L,'gb',`stroke="${c}" stroke-width="4" opacity="${hasJ?.5:1}"`));
-  else ln.push(pl(0,L,'gb',`stroke="#323232" stroke-width="4" opacity="${hasJ?.32:1}"`));
-  if(hasJ){ln.push(pl(ja,jb,'gj',`stroke="#fff" stroke-width="10"`));
+  if(S.traffic)for(const[a,b,c]of TRAFFIC)ln.push(pl(a*L,b*L,'gb',`stroke="${c}" stroke-width="4"`));
+  else ln.push(pl(0,L,'gb',`stroke="#323232" stroke-width="4"`));
+  if(hasJ){ln.push(pl(ja,jb,'gj',`stroke="#fff" stroke-width="14"`));
     if(S.traffic){ln.push(pl(ja,jb,'gj',`stroke="#323232" stroke-width="8"`));for(const[a,b,c]of TRAFFIC){const x=Math.max(a*L,ja),y=Math.min(b*L,jb);if(y>x)ln.push(pl(x,y,'gj',`stroke="${c}" stroke-width="4.5"`))}}
-    else ln.push(pl(ja,jb,'gj',`stroke="#323232" stroke-width="6"`))}
-  for(const s of STOPS){if(s.i===0||s.i===N-1)continue;const inj=!hasJ||(s.dA>=ja-.5&&s.dA<=jb+.5),pinned=s.i===S.board||s.i===S.dest;mkr.push(mk(s.x,s.y,`${pinned?'':`<circle r="5" fill="#fff" stroke="#323232" stroke-width="2" opacity="${inj?1:.55}"/>`}<circle r="12" fill="transparent"/>`,`data-stop="${s.i}" data-d="${s.dA}" style="cursor:pointer"`))}
+    else ln.push(pl(ja,jb,'gj',`stroke="#323232" stroke-width="8"`))}
+  for(const s of STOPS){if(s.i===0||s.i===N-1)continue;const inj=!hasJ||(s.dA>=ja-.5&&s.dA<=jb+.5),pinned=s.i===S.board||s.i===S.dest;mkr.push(mk(s.x,s.y,`${pinned?'':`<circle r="5" fill="#fff" stroke="#323232" stroke-width="2" />`}<circle r="12" fill="transparent"/>`,`data-stop="${s.i}" data-d="${s.dA}" style="cursor:pointer"`))}
   mkr.push(labelSVG(S.dir==='A'?'Start':'End',0,S.labelsPop),labelSVG(S.dir==='A'?'End':'Start',N-1,S.labelsPop));
   if(!S.boarded)walkLine(ln,mkr);if(!S.boarded)mkr.push(mk(USER.x,USER.y,`<circle r="14" fill="#1e90ff" opacity=".16"/><circle class="ping" r="6" fill="#1e90ff"/><circle r="6" fill="#1e90ff" stroke="#fff" stroke-width="2.5"/>`,'style="pointer-events:none"'));
   if(hasJ)mkr.push(pinSVG(S.dest,'dest',S.draw));
@@ -857,7 +856,7 @@ function updBuses(mv){
 const startFlow=mv=>growRoute(mv);
 function tipRows(i){const up=upcoming(S.dir,i).filter(x=>x.eta<=150),lv=up.filter(x=>x.live),list=(lv.length?lv:up).slice(0,2);
   if(!list.length)return`<div class="tnone">No buses in the next 2 hours</div>`;
-  return list.map(x=>`<div class="trow">${etaHTML(x.b,i,x.live&&x.b.stale)}${x.live?`<span class="tocc">${seats(x.b.occ,18)}${OCCS[x.b.occ]}</span>`:`<span class="tocc">${REL[(+x.b.key.slice(2))%5]}</span>`}</div>`).join('')}
+  return list.map(x=>`<div class="erow trow ${x.live?'':'sch'}"><span class="el1">${etaHTML(x.b,i,x.live&&x.b.stale)}${x.live?seats(x.b.occ):''}</span>${x.live&&x.b.stale?errLines(x.b,([c,t])=>t===STALE):''}${x.live?'':`<span class="rel">${REL[(+x.b.key.slice(2))%5]}</span>`}</div>`).join('')}
 function openTip(mv,i){const tip=$('.tip',mv.el),tag=i===S.board?'<span class="stag ok">Boarding stop</span>':i===S.dest?'<span class="stag pri">Getting off</span>':'';tip.innerHTML=`${tag}<div class="thd"><b>${esc(STOPS[i].name)}</b><button class="tnav" data-act="nav" data-i="${i}" aria-label="Directions to ${esc(STOPS[i].name)}">${ic('dirs',24)}</button></div><div class="trows" data-tip="${i}">${tipRows(i)}</div>`;mv.tip=i;placeTip(mv);fitTip(mv,i)}
 /* the popup is taller now: nudge the map so it opens above the stop, clear of the sheet */
 function fitTip(mv,i){const tip=$('.tip',mv.el),h=tip.offsetHeight,s=STOPS[i],z=sc*mv.k,sy=s.y*z+mv.ty,off=(i===S.board||i===S.dest)?36*sc:(i===0||i===N-1)?30*sc:9*sc,vh=visH(mv),need=64+off+4+h;if(sy>=need||need>vh-16)return;const t=clampVals(mv,mv.k,mv.tx,mv.ty+(need-sy));animV(mv,t.k,t.tx,t.ty,360)}
@@ -1203,7 +1202,7 @@ function applyTrip(){
 function skipTrip(){if(T.mode==='edit'){T.typing=false;hideSheet();return}applyTrip()}
 
 function renderFilters(){const row=([k,l,sub])=>{const on=k==='all'?!ftTypes().length:S.ft.has(k);return`<button class="frow ${on?'sel':''} ${sub?'two':''}" data-f="${k}" role="checkbox" aria-checked="${on}"><span class="fl">${l}${sub?`<small>${sub}</small>`:''}</span><span class="cbx">${ic('check',16)}</span></button>`};
-  $('#filtList').innerHTML=`<div class="fsec">Service type</div>`+[['all','All'],['ac','AC'],['nonac','Non AC'],['express','Express']].map(row).join('')+`<div class="fsec">Route</div>`+row(['full','Full route only',`Hide buses that end before ${esc(STOPS[order(S.dir).at(-1)].name)}`])}
+  $('#filtList').innerHTML=[['all','All'],['ac','AC'],['nonac','Non AC'],['express','Express'],['full','Full route only']].map(row).join('')}
 function openFilters(){renderFilters();showSheet('filt')}
 function renderMore(){const bb=cur()==='bus'&&BK[S.busKey],on=bb&&S.boarded===bb.key,can=bb&&!on&&!boardBlock(bb);
   $('#moreList').innerHTML=`${on?`<button class="morow" data-mo="unboard">${ic('checkc')}I'm not on bus ${bb.no}</button>`:can?`<button class="morow" data-mo="boarded">${ic('bus')}I've boarded bus ${bb.no}</button>`:''}<button class="morow" data-mo="timings">${ic('sched')}Smart schedules</button><button class="morow ${S.fav?'fav':''}" data-mo="fav">${ic(S.fav?'starf':'star')}${S.fav?'Remove route from favourites':'Add route to favourites'}</button><button class="morow" data-mo="stops">${stopIc(24)}Change stops</button><button class="morow" data-mo="report">${ic('report')}Report issue</button><button class="morow" data-mo="help">${ic('help')}Help</button>`}
