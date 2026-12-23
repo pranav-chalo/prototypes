@@ -607,9 +607,10 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 #busHead .bhd .info{margin-top:12px}
 .bvrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .bvrow b{font-size:16px;line-height:24px;font-weight:700;color:var(--t1)}
-#busList .bveh{margin:0 -16px;padding:16px;border-top:8px solid #F5F5F5}
+#busList .bveh{margin:0 -16px;padding:16px;border-top:8px solid #F5F5F5;border-bottom:8px solid #F5F5F5}
 .btrip{margin:0 -16px;padding:16px;border-top:8px solid #F5F5F5}
-#busList .ballx{margin-top:0}
+#busList .ballx{width:100%;height:48px;margin:16px 0;padding:0 16px;border:1px solid #EDEDED;border-radius:8px;background:#fff;justify-content:center;gap:8px;color:#262626;font-size:14px;line-height:20px;font-weight:700}
+#busList .ballx .ic{width:20px;height:20px}
 #busList{padding-top:0}
 .obeb{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:12px;line-height:16px;color:var(--t2)}
 .obeb>.ic{width:16px;height:16px}
@@ -989,7 +990,7 @@ const startFlow=mv=>growRoute(mv);
 function tipRows(i){const up=upcoming(S.dir,i).filter(x=>x.eta<=150),lv=up.filter(x=>x.live),list=(lv.length?lv:up).slice(0,2);
   if(!list.length)return`<div class="tnone">No buses in the next 2 hours</div>`;
   return list.map(x=>`<div class="erow trow ${x.live?'':'sch'}"><span class="el1">${etaHTML(x.b,i,x.live&&x.b.stale)}${x.live?seats(x.b.occ,16):''}</span>${x.live&&x.b.stale?errLines(x.b,([c,t])=>t===STALE):''}${x.live?'':`<span class="rel">${REL[(+x.b.key.slice(2))%5]}</span>`}</div>`).join('')}
-function openTip(mv,i){const tip=$('.tip',mv.el),tag=i===S.board?'<span class="stag ok">Boarding stop</span>':i===S.dest?'<span class="stag pri">Getting off</span>':'';tip.innerHTML=`${tag}<div class="thd"><b>${esc(STOPS[i].name)}</b><button class="tnav" data-act="nav" data-i="${i}" aria-label="Directions to ${esc(STOPS[i].name)}">${ic('dirs',20)}</button></div><div class="trows" data-tip="${i}">${tipRows(i)}</div>${mv===MV.route&&S.view==='route'&&!S.boarded&&i!==S.board&&pos(S.dir,i)<N-1?`<button class="tbrd" data-act="tipboard" data-i="${i}">Board here</button>`:''}`;mv.tip=i;placeTip(mv);fitTip(mv,i)}
+function openTip(mv,i){const tip=$('.tip',mv.el),tag=i===S.board?'<span class="stag ok">Boarding stop</span>':i===S.dest?'<span class="stag pri">Getting off</span>':'';tip.innerHTML=`${tag}<div class="thd"><b>${esc(STOPS[i].name)}</b><button class="tnav" data-act="nav" data-i="${i}" aria-label="Directions to ${esc(STOPS[i].name)}">${ic('dirs',20)}</button></div><div class="trows" data-tip="${i}">${tipRows(i)}</div>${mv===MV.route&&S.view==='route'&&!S.boarded?(i===S.dest?`<button class="tbrd" data-act="tipchange">Change stops</button>`:i!==S.board&&pos(S.dir,i)<N-1?`<button class="tbrd" data-act="tipboard" data-i="${i}">Board here</button>`:''):''}`;mv.tip=i;placeTip(mv);fitTip(mv,i)}
 /* the popup is taller now: nudge the map so it opens above the stop, clear of the sheet */
 function fitTip(mv,i){const tip=$('.tip',mv.el),h=tip.offsetHeight,s=STOPS[i],z=sc*mv.k,sy=s.y*z+mv.ty,off=(i===S.board||i===S.dest)?36*sc:(i===0||i===N-1)?30*sc:9*sc,vh=visH(mv),need=64+off+4+h;if(need>vh-16){const C=curSheet();if(C&&C.state==='def'){C.snap('col');setTimeout(()=>openTip(mv,i),380)}return}if(sy>=need)return;const t=clampVals(mv,mv.k,mv.tx,mv.ty+(need-sy));animV(mv,t.k,t.tx,t.ty,360)}
 function placeTip(mv){
@@ -1041,7 +1042,7 @@ function makeSheet(o){
 }
 const RS=makeSheet({el:$('#rsheet'),body:$('#rbody'),handle:$('#rhandle'),defTop:241,resetScroll:true,peek:()=>{const tc=$('#tripSlot');return tc.offsetTop+tc.offsetHeight+16},
   onSnap:(prev,name,ms)=>{if(prev==='col'&&name==='def')setTimeout(()=>{if(RS.state==='def'&&cur()==='route')focusMe(MV.route)},ms+20)}});
-const BS=makeSheet({el:$('#bsheet'),body:$('#busList'),handle:$('#bhandle'),defTop:255,resetScroll:false,onSet:y=>{$('#busList').style.paddingBottom=(Math.max(0,y)+96)+'px'},peek:()=>$('#bhw').offsetHeight+(($('#busList .bveh')||{}).offsetHeight||0),
+const BS=makeSheet({el:$('#bsheet'),body:$('#busList'),handle:$('#bhandle'),defTop:255,resetScroll:false,onSet:y=>{$('#busList').style.paddingBottom=(Math.max(0,y)+96)+'px'},peek:()=>{const v=$('#busList .bveh'),a=$('#busList .ballx');return $('#bhw').offsetHeight+(v?v.offsetHeight:0)+(a?a.offsetHeight+32:0)},
   onSnap:(prev,name,ms)=>{const show=name==='exp';
     if(show!==!!S.busAll){S.busAll=show;if(show){S.busScroll=S.boarded===S.busKey&&S.dest!=null?'dest':'board';S.busSmooth=false}else $('#busList').scrollTop=0;renderBus(true)}
     else if(name==='exp')setTimeout(()=>{if(BS.state===name&&cur()==='bus'){S.busScroll=S.boarded===S.busKey&&S.dest!=null?'dest':'board';S.busSmooth=true;busAutoScroll()}},ms);
@@ -1108,7 +1109,7 @@ function renderOnbus(){
     <div class="obfoot"><button class="lnk" data-act="gotoff">I've got off</button><button class="lnk" data-act="openbus" data-k="${b.key}">Track this bus${ic('chev',16)}</button></div></div>`;
 }
 const canBoard=(b,stop)=>stop===S.board&&!S.boarded&&b.dir===S.dir&&busD(b)!==null&&!done(b)&&boardWin(b)&&!boardBlock(b);
-function erow(b,live,stop=S.board){const er=live&&errsOf(b).length>0;return`${live?`<button class="erow" data-act="openbus" data-k="${b.key}">`:'<div class="erow sch">'}<span class="el1">${etaHTML(b,stop,er&&b.stale)}${live?seats(b.occ):''}${tags(b)}<span class="sp"></span>${ic('chev',16,'chev')}</span>${er?errLines(b):''}${live&&canBoard(b,stop)?`<span class="rbcta" data-act="rboard" data-k="${b.key}">I’ve boarded this bus</span>`:''}${live?'':`<span class="rel">${REL[(+b.key.slice(2))%5]}</span>`}${live?'</button>':'</div>'}`}
+function erow(b,live,stop=S.board){const er=live&&errsOf(b).length>0;return`${live?`<button class="erow" data-act="openbus" data-k="${b.key}">`:'<div class="erow sch">'}<span class="el1">${etaHTML(b,stop,er&&b.stale)}${live?seats(b.occ):''}${tags(b)}<span class="sp"></span>${ic('chev',16,'chev')}</span>${er?errLines(b):''}${live?'':`<span class="rel">${REL[(+b.key.slice(2))%5]}</span>`}${live?'</button>':'</div>'}`}
 function renderNext(force){
   const list=nextList(),sig=list.map(x=>x.b.key+(x.live?1:0)+(x.left?'L':'')+(x.live&&canBoard(x.b,S.board)?'b':'')).join()+ftKey()+S.dest+S.board+S.dir;
   if(!force&&sig===sigs.next)return;sigs.next=sig;
@@ -1153,19 +1154,19 @@ function renderBus(force){
   const eta=nxt?etaHTML(b,S.board,stale||etaMin(b,S.board)===null):right;
   const sub=fin?'':nxt?`Boarded at ${esc(STOPS[S.board].name)}`:boarded?(tgt===S.dest?`Getting off at ${esc(STOPS[tgt].name)}`:`To ${esc(STOPS[tgt].name)}`):`Boarding at ${esc(STOPS[S.board].name)}`;
   let ban='';
-  const bq=(t,p,cta)=>`<div class="ibn bq2"><div class="bqh"><span class="ibi">${liveBus(20)}</span><b>${t}</b><button class="bqx" data-act="busnoboard" aria-label="Dismiss">${ic('close',16)}</button></div><p>${p}</p><button class="bqcta" data-act="boarded">${cta}${ic('chev',16)}</button></div>`;
+  const bq=(t,p,cta)=>`<div class="ibn bq2"><div class="bqh"><b>${t}</b><button class="bqx" data-act="busnoboard" aria-label="Dismiss">${ic('close',16)}</button></div><button class="bqcta" data-act="boarded">${cta}${ic('chev',16)}</button></div>`;
   if(win)ban=m0!==null?bq(`Have you boarded bus ${b.no}?`,'We’ll track your ride and nudge you before your stop.','Yes, I’ve boarded')
     :bq(`Did you board bus ${b.no}?`,`It left ${esc(STOPS[S.board].name)} ${ago} min${ago>1?'s':''} ago.`,'Yes, I’m on it');
   else if(nxt)ban=`<button class="ibn hero" data-act="addstop"><span class="ibi">${HEADED}</span><span class="tx"><b>Where are you headed?</b><small>Get ETA updates, and we’ll nudge you before your stop.</small></span>${ic('chev',16)}</button>`;
   const h=`<div class="brow0"><button class="abk" data-act="back" aria-label="Back">${ic('back')}</button></div>
-    <div class="bhd"><div class="beb">Route ${ROUTE} · Towards ${esc(STOPS[order(b.dir).at(-1)].name)}</div>
+    <div class="bhd"><div class="beb">Route ${ROUTE}</div>
     <div class="bh1"><div class="bh1l">${eta}${started&&!fin?seats(b.occ,20):''}</div>${boarded&&!fin?ONB:''}</div>
     <div class="bh2">${sub}</div>${lines?`<div class="bnotes">${lines}</div>`:''}
     ${!started?`<div class="info">${ic('info',16)}<span>The bus hasn't started yet</span></div>`:''}${ban}</div>`;
   S.bqWin=null;placeBq();
   /* scrolling part: the bus (number, occupancy, service type, photo) · your trip · the stop list */
   const body=fin?'':`<div class="bveh"><div class="bvtx"><span>Bus number</span><span class="bvrow"><b>${b.no}</b>${tags(b)}</span></div><div class="bvimg" aria-label="Photo of the bus">${BUS_ART}</div></div>
-    <button class="ballx" data-act="busall" aria-expanded="${!!S.busAll}">${S.busAll?'Hide stops':'View all stops'}${ic('chev',16)}</button>`;
+    <button class="ballx" data-act="busall" aria-expanded="${!!S.busAll}">${S.busAll?'Hide stops':'View full route'}${ic('chev',16)}</button>`;
   $('#busList').classList.toggle('hid',!!fin);
   $('#busHead').innerHTML=h;
   let t=`<div class="tl ${S.dest!=null?'hasj':''}" data-last="${last}"><i class="rail"></i><i class="jseg"></i>${started&&!fin?`<span class="bmk">${ic('bus',13)}</span>`:''}`;
@@ -1434,6 +1435,7 @@ function act(a,el){
     case'gotoff':endTrip();break;
     case'unboard':S.boarded=null;S.busExS=new Set();S.busScroll='board';S.busSmooth=true;render();toast('Okay, you’re not on this bus');break;
     case'busexp':{const i=+el.dataset.i;S.busExS.has(i)?S.busExS.delete(i):S.busExS.add(i);renderBus(true);break}
+    case'tipchange':closeTips();openTrip('edit','dest');break;
     case'tipboard':{const i=+el.dataset.i;closeTips();const cl=setBoard(i);render();toast(cl?`Boarding at ${STOPS[i].name}. Add a new stop to get off.`:`Boarding stop changed to ${STOPS[i].name}`);break}
     case'busboard':{const i=+el.dataset.i,cl=setBoard(i);S.busExS=new Set();S.busScroll='board';S.busSmooth=true;render();toast(cl?`Boarding at ${STOPS[i].name}. Add a new stop to get off.`:`Boarding stop changed to ${STOPS[i].name}`);break}
     case'addstop':openTrip('edit','dest');break;
