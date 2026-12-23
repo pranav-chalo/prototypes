@@ -1159,12 +1159,12 @@ function renderBus(force){
   else if(nxt)ban=`<button class="ibn hero" data-act="addstop"><span class="ibi">${HEADED}</span><span class="tx"><b>Where are you headed?</b><small>Get ETA updates, and we’ll nudge you before your stop.</small></span>${ic('chev',16)}</button>`;
   const h=`<div class="brow0"><button class="abk" data-act="back" aria-label="Back">${ic('back')}</button></div>
     <div class="bhd"><div class="beb">Route ${ROUTE} · Towards ${esc(STOPS[order(b.dir).at(-1)].name)}</div>
-    <div class="bh1"><div class="bh1l">${eta}</div>${boarded&&!fin?ONB:''}</div>
+    <div class="bh1"><div class="bh1l">${eta}${started&&!fin?seats(b.occ,20):''}</div>${boarded&&!fin?ONB:''}</div>
     <div class="bh2">${sub}</div>${lines?`<div class="bnotes">${lines}</div>`:''}
     ${!started?`<div class="info">${ic('info',16)}<span>The bus hasn't started yet</span></div>`:''}${ban}</div>`;
   S.bqWin=null;placeBq();
   /* scrolling part: the bus (number, occupancy, service type, photo) · your trip · the stop list */
-  const body=fin?'':`<div class="bveh"><div class="bvtx"><span>Bus number</span><span class="bvrow"><b>${b.no}</b>${started?seats(b.occ,20):''}${tags(b)}</span></div><div class="bvimg" aria-label="Photo of the bus">${BUS_ART}</div></div>
+  const body=fin?'':`<div class="bveh"><div class="bvtx"><span>Bus number</span><span class="bvrow"><b>${b.no}</b>${tags(b)}</span></div><div class="bvimg" aria-label="Photo of the bus">${BUS_ART}</div></div>
     <button class="ballx" data-act="busall" aria-expanded="${!!S.busAll}">${S.busAll?'Hide stops':'View all stops'}${ic('chev',16)}</button>`;
   $('#busList').classList.toggle('hid',!!fin);
   $('#busHead').innerHTML=h;
