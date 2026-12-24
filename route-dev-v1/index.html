@@ -630,6 +630,68 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
 .tcard .tadd{color:#A3A3A3}
 .tcard .v1 .tn{max-width:calc(50% - 12px)}
 .mbtn.trf[hidden]{display:none}
+
+/* ===== bus screen C ===== */
+#busHead .bh1l{gap:6px}
+.bhw{font-size:20px;line-height:28px;font-weight:700;color:var(--t1)}
+#busHead .bh1l .bhw+.eta>span{text-transform:lowercase}
+#busList .btrip{margin:0;padding:4px 0 16px;border:0}
+#busList .btrip .tcard{margin:0}
+.brv{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.bvc{display:flex;flex-direction:column;gap:4px;min-width:0}
+.bvc b{font-size:16px;line-height:24px;font-weight:700;color:var(--t1)}
+.bvc.r{align-items:flex-end;text-align:right}
+.bvc.r span{font-size:12px;line-height:16px;color:#808080}
+.bvc.r{flex-direction:column-reverse}
+.bvtags{display:flex;gap:4px;min-height:16px}
+
+/* ===== bus screen C, round 2 ===== */
+#bhw{border-bottom:0}
+#bsheet:not(.exp) .bsh{box-shadow:none}
+#busHead .bhd{margin-top:4px;padding-bottom:16px}
+#busHead .bh2{margin-top:4px}
+#busHead .bhd .ibn{margin-top:12px}
+#busList .btrip{padding:0 0 16px}
+#busList .brv{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 -16px;padding:16px;border-top:8px solid #F5F5F5;border-bottom:8px solid #F5F5F5}
+.bvc{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left}
+.bvc>span:first-child{font-size:14px;line-height:20px;color:#808080}
+.bvv{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bvv b{font-size:16px;line-height:24px;font-weight:700;color:var(--t1)}
+#busList .ballx.bacc{width:100%;height:auto;margin:0;padding:16px 0;border:0;border-radius:0;background:none;justify-content:space-between;color:var(--t1);font-size:16px;line-height:24px;font-weight:700}
+#busList .ballx.bacc .ic{width:24px;height:24px;fill:var(--t1)}
+
+/* ===== bus screen C, round 3 ===== */
+#bsheet #bhw{padding-bottom:0}
+#busHead .bhd{padding-bottom:0}
+.bvc>span:first-child{font-size:12px;line-height:16px}
+.bqx{height:20px;margin:0 -4px 0 0}
+.mapchip{position:absolute;left:50%;bottom:96px;z-index:4;display:none;align-items:center;gap:4px;transform:translateX(-50%);height:40px;padding:0 16px 0 12px;border-radius:20px;background:#262626;color:#fff;font-size:14px;line-height:20px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.08),0 6px 16px 4px rgba(0,0,0,.08)}
+.mapchip .ic{width:20px;height:20px;fill:#fff;transform:rotate(90deg)}
+#bsheet.exp .mapchip{display:inline-flex}
+/* bus heading matches the route heading (18/28 over 14/20) */
+#busHead .bhw,#busHead .bh1l .eta{font-size:18px;line-height:28px}
+#busHead .bh2{font-size:14px;line-height:20px}
+/* ===== dev v1 polish (24 Dec) ===== */
+.mapchip{background:#fff;color:var(--o);box-shadow:var(--sh3)}
+.mapchip .ic{fill:var(--o)}
+.ad{max-height:none;line-height:16px}
+.lrow,.div,#scr-route>.adtop{line-height:16px}.lrow b{line-height:20px}
+#busHead .bh1l{gap:8px}
+.oic{width:24px}
+/* live icon: blue ripple from the dot out through the arcs */
+.lvi .la{animation:lvr 1.6s ease-in-out infinite}
+.lvi .l2{animation-delay:.18s}.lvi .l3{animation-delay:.36s}
+@keyframes lvr{0%,60%,100%{opacity:.35}22%{opacity:1}}
+.eta.left .lvi .la,.eta.stale .lvi .la{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.lvi .la{animation:none;opacity:1}}
+/* Voyage audit (24 Dec): icon sizes 16/24/32, spacing scale, 16/24 rows */
+.dlg .dx .ic{width:24px;height:24px}
+.dlg .dic{margin-top:24px;height:32px}
+.dlg .dic .ic{width:32px;height:32px}
+.dbt{margin-top:32px}
+.frow{line-height:24px}
+.tln .tm{line-height:16px}
+.eta .ic,.tip .erow.trow .eta .ic,.tip .el2 .ic{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -688,7 +750,7 @@ button:focus-visible{outline:2px solid var(--o);outline-offset:2px}
             <div class="ad adr">Ad · 300 × 250</div>
           </div>
         </div>
-        <div class="bs" id="bsheet"><button class="offer" data-act="offer" hidden></button>
+        <div class="bs" id="bsheet"><button class="mapchip" data-act="busmap"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.3 6.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4L13.6 12 9.3 7.7a1 1 0 0 1 0-1.4z"/></svg>Show map</button><button class="offer" data-act="offer" hidden></button>
           <div class="bsh" id="bhw"><div class="handle" id="bhandle"><i></i></div><div id="busHead"></div></div>
           <div class="bsb" id="busList"></div>
         </div>
@@ -820,7 +882,7 @@ const STOP_DISC='M19.273 9.77273C19.273 13.7893 16.0169 17.0455 12.0003 17.0455C
 const STOP_SEL=`<path d="${STOP_DISC}" fill="#fff"/><path d="${STOP_BUS}" fill="#262626"/><path d="M12 1C16.845 1 20.7733 4.92754 20.7734 9.77246C20.7734 14.3105 17.3271 18.0441 12.9092 18.499V23.0459H11.0908V18.499C6.67313 18.0439 3.22754 14.3104 3.22754 9.77246C3.22768 4.92763 7.15517 1.00014 12 1ZM12 2.5C7.98359 2.50014 4.72768 5.75606 4.72754 9.77246C4.72754 13.6635 7.7833 16.8413 11.626 17.0361L12 17.0459C15.8909 17.0459 19.0686 13.9899 19.2637 10.1475L19.2734 9.77246C19.2733 5.75597 16.0165 2.5 12 2.5Z" fill="#262626"/>`;
 const STOP_UNSEL=`<path d="M12.9092 23.0459L11.0908 23.0459L11.0908 17.0459L12.9092 17.0459Z" fill="#262626"/><path d="${STOP_DISC}" fill="#262626"/><path d="${STOP_BUS}" fill="#fff"/><path d="M19.2734 9.77246C19.2733 5.75597 16.0165 2.5 12 2.5C7.98359 2.50014 4.72768 5.75606 4.72754 9.77246C4.72754 13.6635 7.7833 16.8413 11.626 17.0361L12 17.0459C15.8909 17.0459 19.0686 13.9899 19.2637 10.1475L19.2734 9.77246ZM20.7734 9.77246C20.7734 14.6175 16.845 18.5459 12 18.5459C7.15508 18.5458 3.22754 14.6174 3.22754 9.77246C3.22768 4.92763 7.15517 1.00014 12 1C16.845 1 20.7733 4.92754 20.7734 9.77246Z" fill="#fff"/>`;
 const BUS_G='M25.4117 22.2354C25.4117 22.9343 25.102 23.5616 24.6176 23.9984V25.0149C24.6176 25.674 24.0856 26.206 23.4264 26.206C22.7673 26.206 22.2353 25.674 22.2353 25.0149V24.6178H15.8823V25.0149C15.8823 25.666 15.3503 26.206 14.6912 26.206C14.04 26.206 13.5 25.674 13.5 25.0149V23.9984C13.0156 23.5616 12.7059 22.9343 12.7059 22.2354V14.2943C12.7059 11.5149 15.5488 11.1178 19.0588 11.1178C22.5688 11.1178 25.4117 11.5149 25.4117 14.2943V22.2354ZM22.6323 23.0296C23.2914 23.0296 23.8235 22.4975 23.8235 21.8384C23.8235 21.1793 23.2914 20.6472 22.6323 20.6472C21.9732 20.6472 21.4412 21.1793 21.4412 21.8384C21.4412 22.4975 21.9732 23.0296 22.6323 23.0296ZM15.4853 23.0296C16.1444 23.0296 16.6764 22.4975 16.6764 21.8384C16.6764 21.1793 16.1444 20.6472 15.4853 20.6472C14.8262 20.6472 14.2941 21.1793 14.2941 21.8384C14.2941 22.4975 14.8262 23.0296 15.4853 23.0296ZM14.2941 18.2649H23.8235V14.2943H14.2941V18.2649Z';
-const LIVE_P='<path d="M3.12 8.79C3.12 7.98 3.27 7.22 3.58 6.51 3.88 5.81 4.3 5.19 4.83 4.66 5.36 4.14 5.97 3.72 6.68 3.41 7.38 3.11 8.14 2.96 8.95 2.96V1.71C7.97 1.71 7.05 1.89 6.19 2.26 5.34 2.63 4.59 3.13 3.94 3.78 3.3 4.42 2.79 5.17 2.42 6.03 2.05 6.88 1.87 7.8 1.87 8.79H3.12ZM5.62 8.79C5.62 8.32 5.71 7.89 5.88 7.49 6.05 7.09 6.29 6.74 6.6 6.43 6.9 6.13 7.26 5.89 7.66 5.72 8.06 5.54 8.49 5.46 8.95 5.46V4.21C8.31 4.21 7.72 4.33 7.17 4.57 6.61 4.8 6.13 5.13 5.71 5.55 5.3 5.97 4.97 6.45 4.73 7 4.49 7.55 4.37 8.15 4.37 8.79H5.62Z"/><path d="M8.95 7.12C8.03 7.12 7.29 7.87 7.29 8.79H8.95V7.12Z"/>';
+const LIVE_P='<path class="la l3" d="M3.12 8.79C3.12 7.98 3.27 7.22 3.58 6.51 3.88 5.81 4.3 5.19 4.83 4.66 5.36 4.14 5.97 3.72 6.68 3.41 7.38 3.11 8.14 2.96 8.95 2.96V1.71C7.97 1.71 7.05 1.89 6.19 2.26 5.34 2.63 4.59 3.13 3.94 3.78 3.3 4.42 2.79 5.17 2.42 6.03 2.05 6.88 1.87 7.8 1.87 8.79H3.12Z"/><path class="la l2" d="M5.62 8.79C5.62 8.32 5.71 7.89 5.88 7.49 6.05 7.09 6.29 6.74 6.6 6.43 6.9 6.13 7.26 5.89 7.66 5.72 8.06 5.54 8.49 5.46 8.95 5.46V4.21C8.31 4.21 7.72 4.33 7.17 4.57 6.61 4.8 6.13 5.13 5.71 5.55 5.3 5.97 4.97 6.45 4.73 7 4.49 7.55 4.37 8.15 4.37 8.79H5.62Z"/><path class="la l1" d="M8.95 7.12C8.03 7.12 7.29 7.87 7.29 8.79H8.95V7.12Z"/>';
 const SEAT_P=['M5.77148 7.32861C6.63114 7.32885 7.32793 8.02558 7.32812 8.88525V12.7788C7.32796 13.5848 6.71556 14.2477 5.93066 14.3276L5.77148 14.3354V19.7856C5.77147 20.2156 5.42217 20.564 4.99219 20.564H3.43555C3.00556 20.564 2.65724 20.2156 2.65723 19.7856V14.3354L2.49707 14.3276C1.7122 14.2477 1.09978 13.5847 1.09961 12.7788V8.88525C1.09981 8.02543 1.79736 7.32861 2.65723 7.32861H5.77148Z','M13.5586 7.32861C14.4185 7.32861 15.116 8.02543 15.1162 8.88525V12.7788C15.116 13.6386 14.4185 14.3354 13.5586 14.3354V19.7856C13.5586 20.2156 13.2102 20.5639 12.7803 20.564H11.2227C10.7928 20.5638 10.4444 20.2155 10.4443 19.7856V14.3354C9.5845 14.3354 8.88788 13.6386 8.8877 12.7788V8.88525C8.88789 8.02546 9.58451 7.32866 10.4443 7.32861H13.5586Z','M21.3408 7.32861C22.2005 7.32878 22.8973 8.02554 22.8975 8.88525V12.7788C22.8973 13.5848 22.285 14.2478 21.5 14.3276L21.3408 14.3354V19.7856C21.3408 20.2156 20.9915 20.564 20.5615 20.564H19.0049C18.5749 20.564 18.2266 20.2156 18.2266 19.7856V14.3354L18.0674 14.3276C17.2821 14.2481 16.6691 13.585 16.6689 12.7788V8.88525C16.6691 8.02543 17.3667 7.32861 18.2266 7.32861H21.3408Z'];
 const SEAT_X=[4.21242,11.9995,19.7837];
 const ic=(n,sz=24,c='')=>`<svg class="ic ${c}" width="${sz}" height="${sz}" viewBox="0 0 24 24" aria-hidden="true">${IC[n][0]==='<'?IC[n]:`<path d="${IC[n]}"/>`}</svg>`;
@@ -1049,13 +1111,15 @@ function makeSheet(o){
 }
 const RS=makeSheet({el:$('#rsheet'),body:$('#rbody'),handle:$('#rhandle'),defTop:241,resetScroll:true,peek:()=>{const tc=$('#tripSlot');return tc.offsetTop+tc.offsetHeight+16},
   onSnap:(prev,name,ms)=>{if(prev==='col'&&name==='def')setTimeout(()=>{if(RS.state==='def'&&cur()==='route')focusMe(MV.route)},ms+20)}});
-const BS=makeSheet({el:$('#bsheet'),body:$('#busList'),handle:$('#bhandle'),defTop:255,resetScroll:false,onSet:y=>{$('#busList').style.paddingBottom=(Math.max(0,y)+96)+'px'},peek:()=>{const v=$('#busList .bveh'),a=$('#busList .ballx');return $('#bhw').offsetHeight+(v?v.offsetHeight:0)+(a?a.offsetHeight+32:0)},
+const BS=makeSheet({el:$('#bsheet'),body:$('#busList'),handle:$('#bhandle'),defTop:255,resetScroll:false,onSet:y=>{$('#busList').style.paddingBottom=(Math.max(0,y)+96)+'px'},peek:()=>{const t=$('#busList .btrip'),v=$('#busList .bveh'),a=$('#busList .ballx');return $('#bhw').offsetHeight+(t?t.offsetHeight:0)+(v?v.offsetHeight:0)+(a?a.offsetHeight:0)},
   onSnap:(prev,name,ms)=>{const show=name==='exp';
     if(show!==!!S.busAll){S.busAll=show;if(show){S.busScroll=S.boarded===S.busKey&&S.dest!=null?'dest':'board';S.busSmooth=false}else $('#busList').scrollTop=0;renderBus(true)}
     else if(name==='exp')setTimeout(()=>{if(BS.state===name&&cur()==='bus'){S.busScroll=S.boarded===S.busKey&&S.dest!=null?'dest':'board';S.busSmooth=true;busAutoScroll()}},ms);
     if(prev!=='col'&&name==='col')setTimeout(()=>{if(BS.state==='col'&&cur()==='bus')focusBus()},ms+20)}});
 /* a finished trip has nothing to expand into */
 {const base=BS.calc;BS.calc=()=>{base();const bb=BK[S.busKey];if(bb&&done(bb)){const c=BS.snaps.col;BS.snaps={exp:c,def:c,col:c}}}}
+/* bus sheet: collapsed height always reaches the Full route row */
+{const b3=BS.calc;BS.calc=()=>{b3();const s=BS.snaps;if(s.col===s.def&&s.def===s.exp)return;const t=$('#busList .btrip'),v=$('#busList .bveh'),a=$('#busList .ballx');const pk=$('#bhw').offsetHeight+(t?t.offsetHeight:0)+(v?v.offsetHeight:0)+(a?a.offsetHeight:0)+12;const need=Math.max(80,Math.round(H-80-ADH-pk));if(need<s.col){s.col=need;if(s.def>need)s.def=need}}}
 const curSheet=()=>S.view==='bus'?BS:RS;
 const rsSnaps=()=>RS.calc(),setSheetY=y=>RS.set(y),snapTo=(n,ms)=>RS.snap(n,ms);
 /* route sheet <-> bus sheet over the same map */
@@ -1126,7 +1190,7 @@ function renderOther(force){
   if(S.dest==null){const bk='ban'+!!S.boarded;if(sigs.other!==bk){sigs.other=bk;$('#otherSlot').innerHTML=`<button class="ibn hero" data-act="addstop"><span class="ibi">${HEADED}</span><span class="tx"><b>Where are you headed?</b><small>${S.boarded?'Get ETA updates, and we’ll nudge you before your stop.':'See faster ways to get there, and we’ll nudge you before your stop.'}</small></span>${ic('chev',16)}</button>`}return}
   const m=Math.floor(S.t),sig=m+'|'+S.dest+S.board+S.dir;if(!force&&sig===sigs.other)return;sigs.other=sig;
   const b340=15-(m%15),met=8-(m%8);
-  const rows=[[ic('bus',20),'Bus 340',`From ${esc(STOPS[S.board].name)}`,`In ${b340} min`,true],[ic('subway',25),'Aqua Line Metro','From BKC Metro',`In ${met} min`,true],[ic('car',25),'Cab','About ₹180 - ₹240','Pickup in 2 mins',false]];
+  const rows=[[ic('bus',24),'Bus 340',`From ${esc(STOPS[S.board].name)}`,`In ${b340} min`,true],[ic('subway',24),'Aqua Line Metro','From BKC Metro',`In ${met} min`,true],[ic('car',24),'Cab','About ₹180 - ₹240','Pickup in 2 mins',false]];
   $('#otherSlot').innerHTML=`<div class="slbl" style="margin-top:24px"><span>Other ways to ${esc(STOPS[S.dest].name)}</span><span class="ln2"></span></div><div class="ocard">${rows.map(r=>`<button class="orow" data-act="other"><span class="oic">${r[0]}</span><span class="otx"><b>${r[1]}</b><small>${r[2]}</small></span><span class="ort ${r[4]?'live':''}">${r[4]?liveIc(12):''}${r[3]}</span></button>`).join('')}</div>`;
 }
 
@@ -1158,21 +1222,23 @@ function renderBus(force){
   /* sticky top: route eyebrow · ETA (+ Onboard) · the stop it's for · alerts · one banner (boarding question, then "Where are you headed?") */
   const m0=started?etaMin(b,S.board):null,ago=started&&m0===null?Math.max(1,Math.round((d-sd(b.dir,S.board))/V)):0;
   const eta=nxt?etaHTML(b,S.board,stale||etaMin(b,S.board)===null):right;
-  const sub=fin?'':nxt?`Boarded at ${esc(STOPS[S.board].name)}`:boarded?(tgt===S.dest?`Getting off at ${esc(STOPS[tgt].name)}`:`To ${esc(STOPS[tgt].name)}`):`Boarding at ${esc(STOPS[S.board].name)}`;
+  const passed=!boarded&&started&&m0===null;
+  const lead=fin?'':boarded&&!nxt?'Reaching':(nxt||(started&&m0===null))?'Bus':!started?'Bus arriving at':'Bus arriving';
+  const sub=fin?'':nxt?`Boarded at ${esc(STOPS[S.board].name)}`:boarded?(tgt===S.dest?`Get off at ${esc(STOPS[tgt].name)}`:`Bus ends at ${esc(STOPS[tgt].name)}`):passed?`Left ${esc(STOPS[S.board].name)} ${ago} min${ago>1?'s':''} ago`:`Board at ${esc(STOPS[S.board].name)}`;
   let ban='';
   const bq=(t,p,cta)=>`<div class="ibn bq2"><div class="bqh"><b>${t}</b><button class="bqx" data-act="busnoboard" aria-label="Dismiss">${ic('close',16)}</button></div><button class="bqcta" data-act="boarded">${cta}${ic('chev',16)}</button></div>`;
-  if(win)ban=m0!==null?bq(`Have you boarded bus ${b.no}?`,'We’ll track your ride and nudge you before your stop.','Yes, I’ve boarded')
-    :bq(`Did you board bus ${b.no}?`,`It left ${esc(STOPS[S.board].name)} ${ago} min${ago>1?'s':''} ago.`,'Yes, I’m on it');
+  if(win)ban=m0!==null?bq('Have you boarded this bus?','We’ll track your ride and nudge you before your stop.','Yes, I’ve boarded')
+    :bq('Did you board this bus?',`It left ${esc(STOPS[S.board].name)} ${ago} min${ago>1?'s':''} ago.`,'Yes, I’m on it');
   else if(nxt)ban=`<button class="ibn hero" data-act="addstop"><span class="ibi">${HEADED}</span><span class="tx"><b>Where are you headed?</b><small>Get ETA updates, and we’ll nudge you before your stop.</small></span>${ic('chev',16)}</button>`;
   const h=`<div class="brow0"><button class="abk" data-act="back" aria-label="Back">${ic('back')}</button></div>
-    <div class="bhd"><div class="beb">Route ${ROUTE}</div>
-    <div class="bh1"><div class="bh1l">${eta}${started&&!fin?seats(b.occ,20):''}</div>${boarded&&!fin?ONB:''}</div>
+    <div class="bhd">
+    <div class="bh1"><div class="bh1l">${fin?eta:nxt?'<span class="bhw">You’re on board</span>':passed?'<span class="bhw">Bus has left your stop</span>':`${lead?`<span class="bhw">${lead}</span>`:''}${eta}${started?seats(b.occ,20):''}`}</div>${boarded&&!fin&&!nxt?ONB:''}</div>
     <div class="bh2">${sub}</div>${lines?`<div class="bnotes">${lines}</div>`:''}
     ${!started?`<div class="info">${ic('info',16)}<span>The bus hasn't started yet</span></div>`:''}${ban}</div>`;
   S.bqWin=null;placeBq();
   /* scrolling part: the bus (number, occupancy, service type, photo) · your trip · the stop list */
-  const body=fin?'':`<div class="bveh"><div class="bvtx"><span>Bus number</span><span class="bvrow"><b>${b.no}</b>${tags(b)}</span></div><div class="bvimg" aria-label="Photo of the bus">${BUS_ART}</div></div>
-    <button class="ballx" data-act="busall" aria-expanded="${!!S.busAll}">${S.busAll?'Hide stops':'View full route'}${ic('chev',16)}</button>`;
+  const body=fin?'':`<div class="btrip">${tripCardHTML()}</div><div class="bveh brv"><div class="bvc"><span>Route</span><span class="bvv"><b>${ROUTE}</b>${tags(b)}</span></div><div class="bvc"><span>Bus number</span><span class="bvv"><b>${b.no}</b></span></div></div>
+    <button class="ballx bacc" data-act="busall" aria-expanded="${!!S.busAll}"><span>Full route</span>${ic('chev',24)}</button>`;
   $('#busList').classList.toggle('hid',!!fin);
   $('#busHead').innerHTML=h;
   let t=`<div class="tl ${S.dest!=null?'hasj':''}" data-last="${last}"><i class="rail"></i><i class="jseg"></i>${started&&!fin?`<span class="bmk">${ic('bus',13)}</span>`:''}`;
@@ -1228,7 +1294,7 @@ function renderStops(force){
     const top=isB?`<div class="top"><span class="stag ok">Boarding stop</span></div>`:isD?`<div class="top"><span class="stag pri">Getting off</span></div>`:'';
     const rt=isB?'':lastS?`<span class="tm">Last stop</span>`:S.exS.has(i)?`<button class="lnk" data-act="boardhere" data-i="${i}">Board here</button>`:'';
     let below='';
-    if(S.exS.has(i)){const exLive=EX[i].live,exSch=EX[i].sch;below=exLive.length?`<div class="ecard" style="margin-top:10px">${exLive.map(({b})=>erow(b,true,i)).join('')}</div>`
+    if(S.exS.has(i)){const exLive=EX[i].live,exSch=EX[i].sch;below=exLive.length?`<div class="ecard" style="margin-top:12px">${exLive.map(({b})=>erow(b,true,i)).join('')}</div>`
         :`<div class="xcard">${exSch.length?exSch.map(({b})=>`<div class="xrow tts">${ic('sched',16)}<b>${clock(b.dep+sd(b.dir,i)/V)}</b>${REL[(+b.key.slice(2))%5]}</div>`).join(''):`<div class="xempty">No more buses today.</div>`}</div>`;if(isB)below+=`<div class="ad">Ad · 300 × 250</div>`}
     h+=`<div class="tr ${isB?'brd':''} ${isD?'dst':''} ${inj?'inj':''}" data-k="${k}">${top}<div class="tln"><i class="dot"></i><span class="nm tapr" data-act="expand" data-i="${i}" role="button" tabindex="0">${esc(s.name)}</span>${rt}</div>${below}</div>`});
   $('#stopsBody').innerHTML=h+'</div>';
@@ -1418,6 +1484,7 @@ function act(a,el){
     case'allbuses':push('buses');break;
     case'allstops':S.exS=new Set([S.board]);push('stops');break;
     case'clearf':S.ft.clear();render();toast('Showing all buses');break;
+    case'busmap':BS.snap('def');break;
     case'busnoboard':S.noBoard.add(S.busKey);renderBus(true);break;
     case'offer':toast('Offers aren’t part of this test');break;
     case'other':toast('Other ways to travel aren’t part of this test');break;
